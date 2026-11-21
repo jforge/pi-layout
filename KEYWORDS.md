@@ -1,0 +1,49 @@
+# Keywords
+
+Use these words when you ask for the look, or when you tag a component.
+
+## Modes
+
+- `night-deck` — dark science-fiction instrument. Preferred look. Token set `dark`.
+- `day-bay` — same instrument in a lit bay. Ink, not phosphor. Token set `light`.
+- `system` — follow the computer. This is the default. Do not start a person on night or day unless they pick it.
+
+## Scene
+
+- `cockpit` — header bar, wide tracking, cyan title.
+- `hud` — the header facts: link, source, age.
+- `grid` — square ground lines, 32px unless the page overrides.
+- `glow` — top ellipse only. Night titles may glow. Day titles do not.
+- `scanline` — class `pi-scan`. Watch pages only.
+- `scope` — round radar, sweep, blips. Watch pages only.
+- `chamfer` — cut corner on `.pi-card`. Watch cards, not control pads.
+- `well` — sunken field or empty cell.
+
+## Signals
+
+- `link-wait` — connecting. Dim dot.
+- `link-up` — source is live. Ok dot.
+- `link-lost` — source is gone. Hot dot, blink.
+- `fresh` — remote value inside the age limit.
+- `stale` — one old field. Dim. Does not by itself drop the page link.
+- `alarm` — emergency value. Hot, even if fresh.
+- `wait` — command in flight. Warn.
+- `hardware-color` — Launchpad lamp color. Never themed.
+
+## Do not use as theme words
+
+- `orbitron` — a Skywatch font, not the shared face.
+- `google-font` — do not add one to a local or offline page.
+- `invert` — day bay is not night with the colors flipped.
+
+## Matrix deck
+
+- `deck` — one card per remote system, with its own link state.
+- `matrix` — grid of probe cells on a deck card.
+- `cell` — one probe: name, state word, time, short result. States `ok`, `wait`, `hot`, `off`.
+- `rain` — seeded matrix rain behind a deck card. Ambient, like scanline.
+- `dock` — the form that adds a remote system.
+- `answer` — assistant text in a well with a cyan rule, Markdown rendered.
+- `chip` — small outline reference button under an answer.
+- `asked` — the used mark on a cell (`data-used`).
+- `gone` — a deck lost longer than the page's limit. Folds to a dim row at the end, unfolds when back.

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121416">
+  <title>COMPARE · PI LAYOUT</title>
+  <link rel="stylesheet" href="../css/pi.css">
+</head>
+<body class="pi-compare">
+  <div class="pi-pair" id="pair"></div>
+  <template id="specimen">
+    <header class="pi-hud">
+      <h1>PI LAYOUT</h1>
+      <p class="pi-link" data-state="up">LINK</p>
+    </header>
+    <article class="pi-card">
+      <header>
+        <span class="pi-call">DLH4EX</span>
+        <span class="pi-sub">SAMPLE</span>
+      </header>
+      <dl class="pi-kvs">
+        <dt>ALT</dt><dd>3200 ft</dd>
+        <dt>AGE</dt><dd class="pi-fresh">2 s · fresh</dd>
+      </dl>
+    </article>
+    <article class="pi-card" data-alarm>
+      <header>
+        <span class="pi-call">SQK 7700</span>
+        <span class="pi-sub">ALARM</span>
+      </header>
+      <p>Emergency value uses hot, in both modes.</p>
+    </article>
+    <div class="pi-links-demo">
+      <p class="pi-link" data-state="wait">CONNECTING</p>
+      <p class="pi-link" data-state="lost">LINK LOST</p>
+    </div>
+    <p class="pi-alert" data-kind="warn">WAIT · command in flight</p>
+    <div>
+      <button type="button" class="pi-btn pi-go">Search</button>
+    </div>
+  </template>
+  <script>
+    var spec = document.getElementById("specimen");
+    var pair = document.getElementById("pair");
+    ["dark", "light"].forEach(function (mode) {
+      var article = document.createElement("article");
+      article.dataset.resolved = mode;
+      var cap = document.createElement("p");
+      cap.className = "pi-caption";
+      cap.textContent = mode === "dark" ? "NIGHT DECK" : "DAY BAY";
+      article.append(cap, spec.content.cloneNode(true));
+      pair.append(article);
+    });
+  </script>
+</body>
+</html>

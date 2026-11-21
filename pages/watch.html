@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>WATCH · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+</head>
+<body class="pi-scan">
+  <div class="pi-wrap">
+    <header class="pi-hud">
+      <h1>WATCH</h1>
+      <p class="pi-link" data-state="up">LINK</p>
+      <p class="pi-meta">FEED <b>sample · 4 s</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <div class="pi-meter" style="--interval: 8s"></div>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html" aria-current="page">Watch</a>
+      <a href="controls.html">Controls</a>
+      <a href="link.html">Link</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+    <main class="pi-grid pi-split">
+      <div class="pi-scope" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="16"></circle>
+          <circle cx="50" cy="50" r="32"></circle>
+          <circle cx="50" cy="50" r="47"></circle>
+          <line x1="50" y1="3" x2="50" y2="97"></line>
+          <line x1="3" y1="50" x2="97" y2="50"></line>
+          <text x="50" y="8">N</text>
+        </svg>
+        <span class="pi-blip" style="--x: 62%; --y: 34%">DLH</span>
+        <span class="pi-blip" data-alarm style="--x: 36%; --y: 68%">7700</span>
+      </div>
+      <div class="pi-grid">
+        <article class="pi-card">
+          <header>
+            <span class="pi-call">DLH4EX</span>
+            <span class="pi-sub">SAMPLE</span>
+          </header>
+          <dl class="pi-kvs">
+            <dt>ALT</dt><dd>3200 ft</dd>
+            <dt>HDG</dt><dd>274°</dd>
+            <dt>AGE</dt><dd class="pi-fresh">2 s · fresh</dd>
+          </dl>
+        </article>
+        <article class="pi-card" data-alarm>
+          <header>
+            <span class="pi-call">SQK 7700</span>
+            <span class="pi-sub">ALARM</span>
+          </header>
+          <dl class="pi-kvs">
+            <dt>CALL</dt><dd>BAW22</dd>
+            <dt>STATE</dt><dd>emergency</dd>
+            <dt>AGE</dt><dd>1 s · fresh</dd>
+          </dl>
+        </article>
+      </div>
+    </main>
+    <p class="pi-note">Watch page. Scan lines and the sweep stay here. They are not used on control pads. Data is not live.</p>
+  </div>
+</body>
+</html>

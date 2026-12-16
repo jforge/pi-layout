@@ -486,3 +486,75 @@
 
   @media (prefers-reduced-motion: reduce) { .pi-rain { display: none; } }
 }
+
+/* Flow: two lanes of node cards with edges and particles on a canvas (js/flow.js).
+   Drop-down: group and item lists for many items, TV remote friendly (js/dropdown.js).
+   Roll: auto-scrolling catalog with sticky counters (js/roll.js). Rules in DESIGN.md. */
+@layer components {
+  .pi-flow {
+    --node-w: 13.5rem;
+    position: relative; height: 40rem; margin-bottom: 1rem;
+    border: 1px solid var(--line); background: var(--panel);
+  }
+  .pi-flow canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pi-node { position: absolute; width: var(--node-w); transform: translate(-50%, -50%); font-size: 0.8rem; z-index: 1; padding: 0.6rem 0.7rem; }
+  .pi-node .pi-call { font-size: 0.95rem; }
+  .pi-node .pi-link { margin: 0.15rem 0 0; font-size: 0.74rem; }
+  .pi-node .pi-kvs { margin-top: 0.2rem; }
+  .pi-node .pi-kvs dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* a node of both lanes is a tall card: lane 1 and lane 2 run through it */
+  .pi-node[data-lane="both"] { top: 4%; height: 92%; transform: translate(-50%, 0); }
+  .pi-node[data-kind="hub"] { box-shadow: inset 0 3px 0 var(--cyan), var(--card-glow); }
+  .pi-node[data-kind="queue"] { box-shadow: inset 0 3px 0 var(--warn), var(--card-glow); }
+  .pi-node[data-kind="source"], .pi-node[data-kind="sink"] { box-shadow: inset 0 3px 0 var(--line), var(--card-glow); }
+  .pi-node[data-state="lost"] { box-shadow: inset 0 3px 0 var(--hot), var(--card-glow); }
+  .pi-flow-cap { position: absolute; right: 0.6rem; bottom: 0.4rem; margin: 0; color: var(--dim); font-size: 0.74rem; z-index: 2; }
+  @media (max-width: 60rem) { .pi-flow { --node-w: 9.5rem; height: 46rem; } .pi-node .pi-kvs { display: none; } }
+
+  .pi-cols { display: grid; gap: 1rem; }
+  @media (min-width: 70rem) { .pi-cols { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .pi-log { list-style: none; margin: 0.4rem 0 0; padding: 0; font-size: 0.8rem; max-height: 18rem; overflow: auto; }
+  .pi-log li { padding: 0.15rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pi-log time { color: var(--dim); }
+  .pi-log b { color: var(--cyan); font-weight: 500; }
+  .pi-log li[data-kind="state"] b { color: var(--warn); }
+
+  /* Drop-down. 10-foot sizes: 1.1rem text, 2.8rem rows, a 3px focus ring that is never only a color change. */
+  .pi-drops { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; margin: 0 0 1rem; align-items: flex-start; }
+  .pi-drop { position: relative; }
+  .pi-drop-btn {
+    font: inherit; font-size: 1.1rem; min-height: 2.8rem; padding: 0.4rem 0.9rem; cursor: pointer;
+    color: var(--fg); background: var(--well); border: 1px solid var(--line); text-align: left;
+  }
+  .pi-drop-btn .pi-drop-label { color: var(--dim); font-size: 0.8rem; letter-spacing: 0.14em; }
+  .pi-drop-btn b { font-weight: 500; }
+  .pi-drop-btn::after { content: " ▾"; color: var(--cyan); }
+  .pi-drop[data-open] .pi-drop-btn::after { content: " ▴"; }
+  .pi-drop-btn:focus-visible, .pi-drop[data-open] .pi-drop-btn { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  .pi-drop-list {
+    position: absolute; z-index: 20; left: 0; top: calc(100% + 0.4rem); min-width: 100%; max-height: min(60vh, 26rem); overflow: auto;
+    margin: 0; padding: 0.3rem; list-style: none; background: var(--bg); border: 1px solid var(--cyan); box-shadow: var(--card-glow);
+  }
+  .pi-drop-list [role="option"] { font-size: 1.1rem; min-height: 2.8rem; padding: 0.55rem 0.9rem; white-space: nowrap; cursor: pointer; }
+  .pi-drop-list [aria-selected="true"]::before { content: "● "; color: var(--ok); }
+  .pi-drop-list [role="option"]:hover { background: var(--well); }
+  .pi-drop-list [role="option"]:focus { outline: 3px solid var(--cyan); outline-offset: -3px; background: var(--well); color: var(--fg); }
+
+  /* Roll */
+  .pi-roll-hud { position: sticky; top: 0; z-index: 5; background: var(--bg); }
+  .pi-roll-hud .pi-meta b { font-size: 1.6rem; color: var(--cyan); text-shadow: var(--title-glow); }
+  .pi-roll-hud .pi-meta b[data-kind="ok"] { color: var(--ok); }
+  .pi-roll-h { margin: 1.6rem 0 0.6rem; color: var(--cyan); letter-spacing: 0.12em; font-size: 0.95rem; }
+  .pi-feature-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .pi-feature { box-shadow: inset 0 0 0 1px var(--ok), var(--card-glow); }
+  .pi-feature .pi-call { font-size: 1.3rem; }
+  .pi-feature .pi-kvs dd { margin: 0; overflow-wrap: anywhere; }
+  .pi-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 1.2rem; grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr)); font-size: 0.85rem; }
+  .pi-rows li { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.25rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .pi-rows .pi-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .pi-badges { margin-left: auto; display: flex; gap: 0.3rem; flex-shrink: 0; }
+  .pi-badge { font-family: var(--font-data); font-size: 0.68rem; padding: 0 0.35rem; border: 1px solid var(--line); color: var(--dim); }
+  .pi-badge[data-kind="ok"] { color: var(--ok); border-color: var(--ok); }
+  .pi-badge[data-kind="info"] { color: var(--cyan); border-color: var(--cyan); }
+  .pi-badge[data-kind="warn"] { color: var(--warn); border-color: var(--warn); }
+}

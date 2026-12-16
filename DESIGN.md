@@ -129,3 +129,78 @@ From MCP Matrix Deck. One card per remote system. The page link is the deck serv
 | Rain | `canvas.pi-rain` + `js/rain.js` | Seeded from the system URL, so each card keeps its own pattern. `--ok`, or `--hot` when the card is lost. Off with reduced motion. |
 
 Rain is ambient like scan lines. Use it on watch and deck pages, not on control pads.
+
+## Flow
+
+A live picture of events that move from sources through hubs to sinks. From a connector visualization. Script `js/flow.js`, demo `pages/flow.html`.
+
+### Anatomy
+
+| Part | Class | Rule |
+|---|---|---|
+| Stage | `.pi-flow` (position relative, 40rem high) | Holds one canvas for edges and particles. Node cards sit on top. `--node-w` sets the card width (13.5rem). |
+| Lane | `topo.lanes.top`, `topo.lanes.bottom` | Two horizontal lanes at 27 % and 73 % of the stage. The name is drawn in a free corner: lane 1 top left, lane 2 bottom left. |
+| Node | `.pi-card.pi-node` with `data-kind` and `data-lane` | Header (name), state chip (`.pi-link`), rate, last value. Columns run left to right: sources, hubs, sinks. |
+| Tall card | `.pi-node[data-lane="both"]` | A node of both lanes (a bridge, a hub, a queue) is 92 % of the stage high. Both lanes run through it. |
+| Kind | `data-kind` `source`, `hub`, `queue`, `sink` | Top rule: hub cyan, queue warn, source and sink line. |
+| Edge | canvas line with an arrow at 75 % of the last segment | Solid `--dim` when the edge had an event in the last 10 s. Dashed `--line` when it is idle. Edges of one lane sit 6 px apart. |
+| Particle | canvas dot, `--cyan`, 3.2 px | One dot per event. It travels the edge in 1.4 s. Glow at night, flat by day. |
+| Caption | `.pi-flow-cap` | "one particle per event", or "showing 30 of 83 ev/s" when the limit is reached. |
+| Edge table | `.pi-data` | Edge, rate over 10 s, p50 of the last 50 latencies, time of the last event. Row `fresh` or `stale` (35 s). |
+| Event log | `.pi-log` | Newest first, 25 rows, one line each. State rows (`data-kind="state"`) have a warn name. |
+
+### Node states
+
+| State | Chip `data-state` | Word (page copy) |
+|---|---|---|
+| No event yet | `wait` | waiting |
+| Events in the last 35 s | `up` | traffic |
+| No event for 35 s | `wait` | silent N s |
+| Set by the page | `up`, `wait`, `lost` | connected, reconnecting, down |
+
+`lost` also draws a hot top rule on the card. The word is always printed. A page state wins over the traffic state.
+
+### Motion rules
+
+- One particle per event. A particle never stands for a batch.
+- Rate limit: at most 30 new particles per second (`maxPerSec`). Extra events still count in the rates, the table and the log. The caption then says how many were shown.
+- The rate window is 10 s. Rates are events per second over that window.
+- Reduced motion: particles do not travel. The dot sits at the end of its edge for the travel time. Scan lines and blink stop as usual.
+
+## Drop-down
+
+Group and item lists for pages with many items. Script `js/dropdown.js`. Used on `pages/flow.html` (group, flow) and `pages/roll.html` (jump to a group).
+
+| Part | Class | Rule |
+|---|---|---|
+| Group | `.pi-drops` | Row of drop-downs. Group first, item second. A new group fills the item list and picks its first item. |
+| Button | `.pi-drop-btn` | Small label (dim, tracked), then the current item, then ▾. Open shows ▴. |
+| List | `.pi-drop-list` (`role="listbox"`) | Under the button. At most 60 % of the screen high, scrolls inside. The current item has a green dot. |
+| Item | `[role="option"]` | 1.1rem text, 2.8rem high. |
+
+### TV and D-pad
+
+- Sizes are for 10-foot viewing: 1.1rem text, 2.8rem rows, a 3px cyan focus ring. Focus is a ring and a fill, not only a color.
+- Closed button: Enter, Space, or Down opens the list. The current item gets the focus.
+- Open list: Up and Down move and stop at the ends (no wrap on a remote). Home, End, Page Up, Page Down jump. Enter (OK) picks and closes. Escape closes. Left and Right stay in the list.
+- Back closes the open list. Opening pushes one history entry. The browser back button and the TV Back key pop it. The page does not leave. `history.scrollRestoration` is set to `manual`, so Back does not move the page.
+- After a pick or a close the focus goes back to the button.
+- One list is open at a time.
+
+## Roll
+
+A catalog that scrolls by itself, for a wall screen or a TV. Script `js/roll.js`, demo `pages/roll.html`.
+
+| Part | Class | Rule |
+|---|---|---|
+| Counters | `.pi-roll-hud` on the `.pi-hud` | Sticky at the top. Big numbers: all, featured (`data-kind="ok"`), to go. Play or Pause button. |
+| Featured | `.pi-feature-grid` of `.pi-card.pi-feature` | First on the page. Green inner frame. |
+| Group | `.pi-roll-h` and `.pi-rows` | One heading per group with its count, then rows. |
+| Row | `.pi-rows li` | Name, code, badges on the right (`.pi-badge`, `data-kind` `ok`, `info`, `warn`). |
+
+Motion:
+
+- Hold 6 s on the featured items, scroll at 40 px/s, hold 3 s at the end, start again at the top.
+- Pause, an arrow key, Page Up or Page Down, or a jump stops the roll. Play starts it again from where the page is.
+- `?speed=<px/s>`, `?hold=<ms>`, `?paused=1`.
+- Reduced motion starts paused.

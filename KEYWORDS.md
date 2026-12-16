@@ -47,3 +47,23 @@ Use these words when you ask for the look, or when you tag a component.
 - `chip` — small outline reference button under an answer.
 - `asked` — the used mark on a cell (`data-used`).
 - `gone` — a deck lost longer than the page's limit. Folds to a dim row at the end, unfolds when back.
+
+## Flow
+
+- `flow` — events from sources through hubs to sinks, drawn live.
+- `lane` — one of two horizontal paths through the stage. Lane 1 on top, lane 2 below.
+- `node` — a card on the stage: name, state chip, rate, last value.
+- `tall-card` — a node of both lanes. Both lanes run through it.
+- `source`, `hub`, `queue`, `sink` — node kinds.
+- `edge` — a line between nodes. Solid when it carried an event in the last 10 s, dashed when idle.
+- `particle` — one dot per event, rate limited to 30 per second.
+- `edge-table` — rate, p50 latency, last time per edge.
+- `event-log` — newest first, one line per event.
+
+## Navigation and roll
+
+- `drop-down` — a button with a list. Group first, item second. D-pad and keyboard friendly.
+- `ten-foot` — sizes and focus for a TV seen from the sofa.
+- `roll` — a catalog that scrolls by itself and holds on the featured items.
+- `featured` — the first cards of a roll, with a green frame.
+- `sticky-counters` — the big numbers in the header that stay in view during a roll.

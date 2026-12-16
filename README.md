@@ -27,6 +27,8 @@ The theme is saved for this origin. Opening the files directly does not share on
 | `pages/controls.html` | Switch pads and hardware colors |
 | `pages/link.html` | Link states, alerts, remote rows |
 | `pages/matrix.html` | Matrix deck: one card per remote system, probe matrix, seeded rain, dock form |
+| `pages/flow.html` | Flow: two lanes, sources, hubs, sinks, one particle per event, edge table, event log, group and flow drop-downs |
+| `pages/roll.html` | Roll: auto-scrolling catalog with featured cards, sticky counters, and a jump drop-down |
 | `pages/compare.html` | Night deck and day bay together |
 
 ## Documents
@@ -36,6 +38,8 @@ The theme is saved for this origin. Opening the files directly does not share on
 - `MATRIX.md` — the matrix deck: card modes (up, sweep, lost, lost slow, gone, back) with their timing, cell tones and words, answer and chips, how to build and test a page.
 - `KEYWORDS.md` — words for the look.
 
+Flow, drop-down, and roll rules (anatomy, states, motion, TV and D-pad) are in `DESIGN.md`.
+
 ## Assets
 
 - `css/pi.css` — tokens and components.
@@ -43,6 +47,10 @@ The theme is saved for this origin. Opening the files directly does not share on
 - `js/rain.js` — seeded matrix rain for a card canvas (`piRain(canvas, seed)`). Optional.
 - `js/md.js` — safe Markdown for assistant answers (`renderMarkdown(text)` → HTML, escaped first). Optional. Self-test in MCP Matrix Deck (`md.test.js`).
 - `js/gone.js` — gone logic for volatile systems (`piGone.due`, `piGone.result`): one alarm, slow retry after 5 min, fold after 30 min, return by itself. Self-test `node js/gone.test.js`. Live demo at the end of `pages/matrix.html` (`?gone-demo=run`).
+
+- `js/flow.js` — flow stage (`piFlow(stage, topo, opts)`): lanes, node cards, edges, particles with a rate limit, edge table, event log. Self-test `node js/flow.test.js`.
+- `js/dropdown.js` — drop-down for many items (`piDropdown(el, { label, items, value, onChange })`). Arrow keys, Enter, Escape, and Back. Self-test `node js/dropdown.test.js`.
+- `js/roll.js` — auto-scroll with a hold on the featured items (`piRoll({ button })`). Self-test `node js/roll.test.js`.
 
 Copy both files into a project. Do not link across repos. Local pages must work offline.
 
@@ -78,6 +86,16 @@ Link, night and day:
 
 ![Link night](images/link-night.png)
 ![Link day](images/link-day.png)
+
+Flow, night (Line orders) and day (Burst, rate limit reached):
+
+![Flow night](images/flow-night.png)
+![Flow day](images/flow-day.png)
+
+Roll, night and day:
+
+![Roll night](images/roll-night.png)
+![Roll day](images/roll-day.png)
 
 Regenerate with `scripts/shoot.sh`.
 

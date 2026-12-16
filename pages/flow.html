@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>FLOW · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+  <script src="../js/flow.js" defer></script>
+  <script src="../js/dropdown.js" defer></script>
+</head>
+<body class="pi-scan">
+  <div class="pi-wrap">
+    <header class="pi-hud">
+      <h1>FLOW</h1>
+      <p class="pi-link" data-state="up">LINK</p>
+      <p class="pi-meta">FEED <b>sample</b></p>
+      <p class="pi-meta">RATE <b id="total">0.0 ev/s</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="controls.html">Controls</a>
+      <a href="link.html">Link</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="flow.html" aria-current="page">Flow</a>
+      <a href="roll.html">Roll</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+
+    <div class="pi-drops">
+      <div class="pi-drop" id="group"></div>
+      <div class="pi-drop" id="item"></div>
+    </div>
+
+    <section class="pi-flow" id="stage" aria-label="Flow: sources, hubs, sinks">
+      <p class="pi-flow-cap" id="cap"></p>
+    </section>
+
+    <div class="pi-cols">
+      <section class="pi-panel" aria-labelledby="h-edges">
+        <h2 id="h-edges">EDGES <span class="pi-sub">rate over 10 s · p50 of the last 50 latencies</span></h2>
+        <table class="pi-data"><thead><tr><th>Edge</th><th>Rate</th><th>p50</th><th>Last</th></tr></thead><tbody id="edges"></tbody></table>
+      </section>
+      <section class="pi-panel" aria-labelledby="h-log">
+        <h2 id="h-log">EVENTS <span class="pi-sub">newest first</span></h2>
+        <ol class="pi-log" id="log"></ol>
+      </section>
+    </div>
+    <p class="pi-note">Flow page. Sample data, not live. Pick a group, then a flow. On a TV: arrows move, OK opens and picks, Back closes the list. The "Burst" flow sends 80 events per second; the stage draws at most 30.</p>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Every demo flow: sources -> bridge (both lanes) -> hub or queue (both lanes) -> sinks.
+      function flow(id, group, title, lanes, top, bottom, sinks, rate, hubKind, unit) {
+        var nodes = [], edges = [];
+        top.forEach(function (n, i) { nodes.push({ id: "t" + i, label: n, kind: "source", col: 0, lane: "top", slot: i }); });
+        bottom.forEach(function (n, i) { nodes.push({ id: "b" + i, label: n, kind: "source", col: 0, lane: "bottom", slot: i }); });
+        nodes.push({ id: "bridge", label: "Bridge", kind: "hub", col: 1, lane: "both" });
+        nodes.push({ id: "hub", label: hubKind === "queue" ? "Queue" : "Hub", kind: hubKind || "hub", col: 2, lane: "both" });
+        nodes.push({ id: "st", label: sinks[0], kind: "sink", col: 3, lane: "top", slot: 0 });
+        nodes.push({ id: "sb", label: sinks[1], kind: "sink", col: 3, lane: "bottom", slot: 0 });
+        top.forEach(function (n, i) { edges.push({ id: "et" + i, label: n + " → " + sinks[0], lane: "top", path: ["t" + i, "bridge", "hub", "st"] }); });
+        bottom.forEach(function (n, i) { edges.push({ id: "eb" + i, label: n + " → " + sinks[1], lane: "bottom", path: ["b" + i, "bridge", "hub", "sb"] }); });
+        return { id: id, group: group, title: title, rate: rate, unit: unit, topo: { lanes: { top: lanes[0], bottom: lanes[1] }, nodes: nodes, edges: edges } };
+      }
+      var FLOWS = [
+        flow("orders", "Plant", "Line orders", ["orders", "counts"], ["Order desk"], ["Line controller"], ["Line display", "Planning"], 4, "hub", "pcs"),
+        flow("burst", "Plant", "Burst", ["fast", "slow"], ["Fast sensor"], ["Slow sensor"], ["Archive", "Dashboard"], 40, "hub", "mV"),
+        flow("climate", "Building", "Climate", ["rooms", "windows"], ["Room 1", "Room 2"], ["Window sensors"], ["Building control", "Alarm desk"], 3, "hub", "°C"),
+        flow("valves", "Building", "Valves", ["setpoints", "read-back"], ["Planner"], ["Valve 1", "Valve 2"], ["Valves", "Planner view"], 2, "queue", "%"),
+        flow("results", "Lab", "Results", ["orders", "results"], ["Order system"], ["Analyzer A", "Analyzer B"], ["Analyzers", "Lab view"], 3, "queue", "mmol/l"),
+        flow("samples", "Lab", "Samples", ["arrivals", "storage"], ["Front desk"], ["Fridge"], ["Tracking", "Store view"], 1.5, "hub", "°C")
+      ];
+      var GROUPS = FLOWS.map(function (f) { return f.group; }).filter(function (g, i, a) { return a.indexOf(g) === i; });
+      var stage = document.getElementById("stage"), run = null, timer = 0, n = 0;
+      var first = FLOWS.filter(function (f) { return f.id === new URLSearchParams(location.search).get("flow"); })[0] || FLOWS[0];
+
+      function start(f) {
+        if (run) { run.stop(); clearInterval(timer); }
+        run = piFlow(stage, f.topo, { edges: document.getElementById("edges"), log: document.getElementById("log"),
+          cap: document.getElementById("cap"), total: document.getElementById("total") });
+        var acc = {};
+        timer = setInterval(function () {  // synthetic events: about f.rate per edge per second
+          f.topo.edges.forEach(function (e) {
+            acc[e.id] = (acc[e.id] || 0) + f.rate * 0.1 * (0.5 + Math.random());
+            for (; acc[e.id] >= 1; acc[e.id]--) run.event(e.id, { value: "#" + (++n) + " · " + (Math.random() * 100).toFixed(1) + " " + f.unit, latencyMs: Math.round(8 + Math.random() * 30) });
+          });
+          if (Math.random() < 0.004) { run.state("bridge", "wait", "reconnecting"); setTimeout(function () { run && run.state("bridge", "up", "connected"); }, 2500); }
+        }, 100);
+      }
+      function inGroup(g) { return FLOWS.filter(function (f) { return f.group === g; }).map(function (f) { return { value: f.id, label: f.title }; }); }
+      var item = piDropdown(document.getElementById("item"), { label: "FLOW", items: inGroup(first.group), value: first.id,
+        onChange: function (id) { start(FLOWS.filter(function (f) { return f.id === id; })[0]); } });
+      piDropdown(document.getElementById("group"), { label: "GROUP", items: GROUPS.map(function (g) { return { value: g, label: g }; }), value: first.group,
+        onChange: function (g) { var list = inGroup(g); item.set(list); start(FLOWS.filter(function (f) { return f.id === list[0].value; })[0]); } });
+      start(first);
+    });
+  </script>
+</body>
+</html>

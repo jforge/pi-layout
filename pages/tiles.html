@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>TILES · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+  <script src="../js/tiles.js" defer></script>
+</head>
+<body class="pi-scan">
+  <div class="pi-wrap">
+    <header class="pi-hud">
+      <h1>TILES</h1>
+      <p class="pi-link" data-state="up">LINK</p>
+      <p class="pi-meta">FEED <b>sample</b></p>
+      <p class="pi-meta">LIVE <b id="nlive">0 / 0</b></p>
+      <p class="pi-meta">TOTAL <b id="total">0.0 ev/s</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="controls.html">Controls</a>
+      <a href="link.html">Link</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="flow.html">Flow</a>
+      <a href="tiles.html" aria-current="page">Tiles</a>
+      <a href="roll.html">Roll</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+    <div id="deck"></div>
+    <p class="pi-note">Tile deck. Sample data, not live. 60 items in 12 groups, one frame per second. Pick a size for all groups (Normal, Mini, Minimal) or per group (Auto, N, M, m). The size for all groups resets the group sizes. Groups 9 to 12 are idle: their source is not running. URL: ?size=normal|mini|minimal.</p>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var NAMES = ["Line", "Dock", "Press", "Oven", "Gate", "Pump", "Crane", "Belt", "Scale", "Valve"];
+      var seed = 11;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }  // fixed seed: same deck every load
+      var groups = [], state = {};
+      for (var g = 0; g < 12; g++) {
+        var items = [];
+        for (var i = 0; i < 5; i++) {
+          var id = "g" + g + "i" + i, n = NAMES[(g + i) % 10] + " " + (g + 1) + "." + (i + 1);
+          items.push({ id: id, title: "T" + (g + 1) + "." + (i + 1), sub: n + " events", tag: ["queue", "stream", "file", "poll"][(g + i) % 4], href: "flow.html",
+            chain: [{ label: n, kind: "source" }, { label: "Queue", kind: "queue" }, { label: "Connector", kind: "connector" }, { label: "Hub", kind: "hub" }, { label: "Viewer", kind: "sink" }],
+            edges: [{ id: "in", label: n.toLowerCase() + " → hub" }, { id: "ack", label: "hub → " + n.toLowerCase() + " ack", back: true }] });
+          // groups 9 to 12 idle; a few down, a few silent, the rest live
+          state[id] = { st: g >= 8 ? "idle" : rnd() < 0.08 ? "down" : rnd() < 0.15 ? "wait" : "live", base: 0.2 + rnd() * 3 };
+        }
+        groups.push({ id: "g" + g, label: "GROUP " + (g + 1), items: items });
+      }
+      var deck = piTiles(document.getElementById("deck"), groups, { store: "pi-tiles-sample.", unit: "ev/s" });
+      var size = new URLSearchParams(location.search).get("size");
+      if (size) deck.setSize(size);
+      function frame() {
+        var data = {}, total = 0, live = 0, all = 0;
+        Object.keys(state).forEach(function (id) {
+          var s = state[id], r = s.st === "live" ? s.base * (0.6 + rnd() * 0.8) : 0, now = new Date().toTimeString().slice(0, 8);
+          data[id] = { st: s.st, r: r, e: { in: r * 0.8, ack: r * 0.2 }, last: r ? now + " · in · {\"v\":" + (rnd() * 100).toFixed(1) + "}" : "" };
+          total += r; all++; if (s.st === "live") live++;
+        });
+        deck.update(data);
+        document.getElementById("total").textContent = total.toFixed(1) + " ev/s";
+        document.getElementById("nlive").textContent = live + " / " + all;
+      }
+      for (var k = 0; k < 40; k++) frame();  // fill the sparklines once, so a screenshot shows history
+      setInterval(frame, 1000);
+    });
+  </script>
+</body>
+</html>

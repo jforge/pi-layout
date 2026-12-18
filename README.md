@@ -28,6 +28,7 @@ The theme is saved for this origin. Opening the files directly does not share on
 | `pages/link.html` | Link states, alerts, remote rows |
 | `pages/matrix.html` | Matrix deck: one card per remote system, probe matrix, seeded rain, dock form |
 | `pages/flow.html` | Flow: two lanes, sources, hubs, sinks, one particle per event, edge table, event log, group and flow drop-downs |
+| `pages/tiles.html` | Tiles: many live items in collapsible groups, three tile sizes (normal, mini, minimal), status dots, sparklines |
 | `pages/roll.html` | Roll: auto-scrolling catalog with featured cards, sticky counters, and a jump drop-down |
 | `pages/compare.html` | Night deck and day bay together |
 
@@ -36,6 +37,8 @@ The theme is saved for this origin. Opening the files directly does not share on
 - `DESIGN.md` — colors and page attributes. This is the source for the hex values.
 - `DIFF.md` — the three projects, what each job forced, and how to shrink the real diffs.
 - `MATRIX.md` — the matrix deck: card modes (up, sweep, lost, lost slow, gone, back) with their timing, cell tones and words, answer and chips, how to build and test a page.
+- `TILES.md` — the tile deck, the status dot, the sizing rules for 4 against 100 tiles, and the use-case spec. From the connector visualization (CAMEL-0), v1 and v2.
+- `CAMEL-VIZ-HANDOVER.md` — handover for the next agent: sources, components, limits, open tasks.
 - `KEYWORDS.md` — words for the look.
 
 Flow, drop-down, and roll rules (anatomy, states, motion, TV and D-pad) are in `DESIGN.md`.
@@ -50,6 +53,7 @@ Flow, drop-down, and roll rules (anatomy, states, motion, TV and D-pad) are in `
 
 - `js/flow.js` — flow stage (`piFlow(stage, topo, opts)`): lanes, node cards, edges, particles with a rate limit, edge table, event log. Self-test `node js/flow.test.js`.
 - `js/dropdown.js` — drop-down for many items (`piDropdown(el, { label, items, value, onChange })`). Arrow keys, Enter, Escape, and Back. Self-test `node js/dropdown.test.js`.
+- `js/tiles.js` — tile deck (`piTiles(root, groups, opts)` → `update(data)`, `setSize(size)`): groups, three sizes, status dots, sparklines, one render per frame. Self-test `node js/tiles.test.js`.
 - `js/roll.js` — auto-scroll with a hold on the featured items (`piRoll({ button })`). Self-test `node js/roll.test.js`.
 
 Copy both files into a project. Do not link across repos. Local pages must work offline.
@@ -91,6 +95,13 @@ Flow, night (Line orders) and day (Burst, rate limit reached):
 
 ![Flow night](images/flow-night.png)
 ![Flow day](images/flow-day.png)
+
+Tiles, night (normal) and day (minimal):
+
+![Tiles night](images/tiles-night.png)
+![Tiles day](images/tiles-day.png)
+
+The connector visualization screens behind it are in `TILES.md` (`images/camel/`).
 
 Roll, night and day:
 

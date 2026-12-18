@@ -60,6 +60,15 @@ Use these words when you ask for the look, or when you tag a component.
 - `edge-table` — rate, p50 latency, last time per edge.
 - `event-log` — newest first, one line per event.
 
+## Tiles
+
+- `tile-deck` — many live items as tiles, in collapsible groups.
+- `status-dot` — the small round state mark: up, wait, lost, off (ring).
+- `tile-size` — normal, mini, minimal. The size for all groups wins.
+- `idle` — the source is not running. Not failed.
+- `sparkline` — the rate of the last 60 frames in a tile. The only motion on the deck.
+- `use-case-spec` — one JSON file per use case that drives the flow and the tile.
+
 ## Navigation and roll
 
 - `drop-down` — a button with a list. Group first, item second. D-pad and keyboard friendly.

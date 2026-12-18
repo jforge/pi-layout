@@ -558,3 +558,78 @@
   .pi-badge[data-kind="info"] { color: var(--cyan); border-color: var(--cyan); }
   .pi-badge[data-kind="warn"] { color: var(--warn); border-color: var(--warn); }
 }
+
+/* Tile deck: many live items in collapsible groups, three tile sizes (js/tiles.js). Status dot. Rules in TILES.md. */
+@layer components {
+  .pi-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--dim); flex-shrink: 0; }
+  .pi-dot[data-s="up"] { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+  .pi-dot[data-s="wait"] { background: var(--warn); }
+  .pi-dot[data-s="lost"] { background: var(--hot); animation: pi-blink 1s steps(2) infinite; }
+  .pi-dot[data-s="off"] { background: transparent; border: 1px solid var(--dim); }
+
+  .pi-tiles-bar { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; align-items: center; margin: 0 0 1rem; }
+  .pi-tiles-legend { display: inline-flex; gap: 0.4rem; align-items: center; margin: 0; }
+  .pi-tiles-legend .pi-dot { margin-left: 0.5rem; }
+  .pi-seg { display: inline-flex; gap: 0.25rem; }
+  .pi-seg button {
+    font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.25rem 0.6rem; cursor: pointer;
+    color: var(--fg); background: var(--well); border: 1px solid var(--line);
+  }
+  .pi-seg button[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); box-shadow: inset 0 -2px 0 var(--cyan); }
+  .pi-seg button:focus-visible, .pi-ttoggle:focus-visible, .pi-tile:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  /* off-screen groups skip layout and paint */
+  .pi-tgroup { margin: 0 0 1rem; content-visibility: auto; contain-intrinsic-size: auto 20rem; }
+  .pi-tgh { display: flex; gap: 0.8rem; align-items: center; margin: 0 0 0.6rem; padding: 0.3rem 0; border-bottom: 1px solid var(--line); font-size: 1rem; font-weight: 400; }
+  .pi-ttoggle {
+    font: inherit; color: var(--fg); background: none; border: 0; padding: 0.2rem 0; cursor: pointer; letter-spacing: 0.12em;
+    display: flex; gap: 0.6rem; align-items: center; flex: 1; text-align: left; min-height: 2rem;
+  }
+  .pi-ttoggle::after { content: "▾"; color: var(--cyan); margin-left: auto; }
+  .pi-ttoggle[aria-expanded="false"]::after { content: "▸"; }
+  .pi-tglabel { color: var(--cyan); font-family: var(--font-display); font-weight: 700; }
+  .pi-tgh .pi-seg button { font-size: 0.72rem; min-height: 1.7rem; padding: 0.1rem 0.45rem; }
+
+  .pi-tgrid { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); }
+  .pi-tile { display: block; color: var(--fg); text-decoration: none; contain: layout paint; min-width: 0; }
+  .pi-tile:hover { box-shadow: inset 0 0 0 1px var(--cyan), var(--card-glow); }
+  .pi-tile header { justify-content: flex-start; align-items: center; min-width: 0; }
+  .pi-tile .pi-call { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; max-width: 45%; }
+  .pi-ttag { margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
+  .pi-tile[data-st="idle"] { opacity: 0.62; }
+  .pi-tile[data-st="down"] { box-shadow: inset 0 0 0 1px var(--hot); }
+  .pi-tname { color: var(--dim); margin: 0.2rem 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pi-trate { display: flex; align-items: baseline; gap: 0.4rem; margin: 0.35rem 0 0.2rem; }
+  .pi-trate b { font-size: 1.9rem; font-weight: 400; color: var(--cyan); text-shadow: var(--title-glow); }
+  .pi-trate small { color: var(--dim); }
+  .pi-spark { flex: 1; height: 1.6rem; min-width: 4rem; align-self: center; }
+  .pi-spark polyline { fill: none; stroke: var(--cyan); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .pi-tchain { list-style: none; display: flex; margin: 0.4rem 0; padding: 0; font-size: 0.68rem; min-width: 0; }
+  .pi-tchain li { --c: var(--dim); flex: 1 1 0; min-width: 0; padding: 0.2rem 0.3rem; border: 1px solid var(--line); border-left: 2px solid var(--c);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
+  .pi-tchain li + li { margin-left: 0.7rem; }
+  .pi-tchain li + li::before { content: "›"; position: absolute; left: -0.62rem; color: var(--dim); }
+  .pi-tchain li[data-kind="hub"] { --c: var(--cyan); }
+  .pi-tchain li[data-kind="queue"] { --c: var(--warn); }
+  .pi-tchain li[data-kind="connector"] { --c: var(--ok); }
+  .pi-tile[data-st="live"] .pi-tchain li { border-top-color: var(--c); }
+  .pi-tile[data-st="live"] .pi-tchain li + li::before { color: var(--cyan); }
+  .pi-tedges { list-style: none; margin: 0; padding: 0; font-size: 0.72rem; }
+  .pi-tedges li { display: flex; gap: 0.4rem; align-items: baseline; border-bottom: 1px solid var(--line); padding: 0.12rem 0; min-width: 0; color: var(--dim); }
+  .pi-tedges li span + span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pi-tedges b { font-weight: 400; white-space: nowrap; color: var(--fg); }
+  .pi-tlast { margin: 0.3rem 0 0; font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .pi-tgroup[data-size="mini"] .pi-tgrid { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.5rem; }
+  .pi-tgroup[data-size="mini"] .pi-tile { padding: 0.5rem 0.7rem; }
+  .pi-tgroup[data-size="mini"] :is(.pi-tchain, .pi-tedges, .pi-tlast, .pi-ttag) { display: none; }
+  .pi-tgroup[data-size="mini"] .pi-trate b { font-size: 1.2rem; }
+  .pi-tgroup[data-size="minimal"] .pi-tgrid { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.3rem 0.6rem; }
+  .pi-tgroup[data-size="minimal"] .pi-tile { padding: 0.25rem 0.5rem; display: flex; gap: 0.5rem; align-items: center; font-size: 0.8rem; }
+  .pi-tgroup[data-size="minimal"] .pi-tile header { flex-shrink: 0; }
+  .pi-tgroup[data-size="minimal"] .pi-tile .pi-call { max-width: none; }
+  .pi-tgroup[data-size="minimal"] :is(.pi-tchain, .pi-tedges, .pi-tlast, .pi-ttag, .pi-trate) { display: none; }
+  .pi-tgroup[data-size="minimal"] .pi-tname { margin: 0; flex: 1; min-width: 0; }
+
+  @media (prefers-reduced-motion: reduce) { .pi-dot[data-s="lost"] { animation: none; } }
+}

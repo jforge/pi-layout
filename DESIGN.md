@@ -204,3 +204,14 @@ Motion:
 - Pause, an arrow key, Page Up or Page Down, or a jump stops the roll. Play starts it again from where the page is.
 - `?speed=<px/s>`, `?hold=<ms>`, `?paused=1`.
 - Reduced motion starts paused.
+
+## Tiles
+
+Many live items on one page, in collapsible groups. From the connector visualization. Script `js/tiles.js`, demo `pages/tiles.html`. The full guide (sizes, states, speed rules, the use-case spec) is `TILES.md`.
+
+| Part | Class | Rule |
+|---|---|---|
+| Status dot | `.pi-dot` with `data-s` `up`, `wait`, `lost`, `off` | Green with glow, warn, hot with blink, ring without fill. The word is always next to it or in the accessible name. |
+| Group | `.pi-tgroup` with `data-size` | Heading: dot, name, "N / M live · rate", size switch Auto N M m. Closed groups build no tiles. |
+| Tile | `.pi-card.pi-tile` with `data-st` `live`, `wait`, `down`, `idle` | `idle` is 62 % opacity, `down` has a hot frame. |
+| Size | `normal`, `mini`, `minimal` | Column minimum 21rem, 14rem, 12rem. The size for all groups wins and resets the group sizes. |

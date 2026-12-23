@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>LINK · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+</head>
+<body>
+  <div class="pi-wrap">
+    <header class="pi-hud">
+      <h1>LINK</h1>
+      <p class="pi-link" data-state="lost">LINK LOST</p>
+      <p class="pi-meta">LIMIT <b>30 s</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="pulse.html">Pulse</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="snake.html">Snake</a>
+      <a href="weather.html">Weather</a>
+      <a href="controls.html">Controls</a>
+      <a href="link.html" aria-current="page">Link</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="starmap.html">Star map</a>
+      <a href="flow.html">Flow</a>
+      <a href="deck.html">Deck</a>
+      <a href="roll.html">Roll</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+    <div class="pi-links-demo">
+      <p class="pi-link" data-state="wait">CONNECTING</p>
+      <p class="pi-link" data-state="up">LINK</p>
+      <p class="pi-link" data-state="lost">LINK LOST</p>
+    </div>
+    <div class="pi-alerts" style="margin-top: 1rem">
+      <p class="pi-alert" data-kind="info">SCAN · looking for devices</p>
+      <p class="pi-alert" data-kind="ok">OK · last read matches the command</p>
+      <p class="pi-alert" data-kind="warn">WAIT · command in flight</p>
+      <p class="pi-alert" data-kind="alarm">ALARM · remote value is an emergency</p>
+    </div>
+    <table class="pi-data" style="margin-top: 1rem">
+      <caption>REMOTE FEED · SAMPLE</caption>
+      <thead>
+        <tr><th>Field</th><th>Value</th><th>Age</th><th>Mark</th></tr>
+      </thead>
+      <tbody>
+        <tr data-state="fresh"><td>altitude</td><td>3200 ft</td><td>2 s</td><td>fresh</td></tr>
+        <tr data-state="alarm"><td>squawk</td><td>7700</td><td>1 s</td><td>alarm</td></tr>
+        <tr data-state="stale"><td>position</td><td>—</td><td>41 s</td><td>stale</td></tr>
+      </tbody>
+    </table>
+    <p class="pi-note">The page link is lost when the feed itself is older than the page limit. One stale field stays a row mark. The words can be translated. The three states stay.</p>
+  </div>
+</body>
+</html>

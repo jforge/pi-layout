@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>ROLL · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+  <script src="../js/roll.js" defer></script>
+  <script src="../js/dropdown.js" defer></script>
+  <script src="../js/gone.js" defer></script>
+  <!-- A live source registers window.piPipelineSource here, before pipelines.js (see PIPELINES.md "Live source"). -->
+  <script src="../js/pipelines.js" defer></script>
+</head>
+<body class="pi-scan">
+  <div class="pi-wrap">
+    <header class="pi-hud pi-roll-hud">
+      <h1>ROLL <span class="pi-sub">catalog</span></h1>
+      <p class="pi-link" data-state="up" id="feed" aria-live="polite">SAMPLE</p>
+      <p class="pi-meta"><b id="n-all">-</b> items</p>
+      <p class="pi-meta"><b id="n-feat" data-kind="ok">-</b> in use</p>
+      <p class="pi-meta"><b id="n-left">-</b> to go</p>
+      <button type="button" class="pi-btn" id="pause" aria-pressed="false">Pause</button>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="pulse.html">Pulse</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="snake.html">Snake</a>
+      <a href="weather.html">Weather</a>
+      <a href="controls.html">Controls</a>
+      <a href="link.html">Link</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="starmap.html">Star map</a>
+      <a href="flow.html">Flow</a>
+      <a href="deck.html">Deck</a>
+      <a href="roll.html" aria-current="page">Roll</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+    <div class="pi-drops"><div class="pi-drop" id="jump"></div></div>
+    <p class="pi-lead" id="lead"></p>
+    <h2 class="pi-roll-h">FEATURED · in use by a pipeline</h2>
+    <div class="pi-feature-grid" id="featured"></div>
+    <div id="groups"></div>
+    <p class="pi-note">Roll page: the catalog of parts that pipeline nodes can use. Sample data until a live source answers; the chip says which. Parts in use come first. The page holds on the featured items, rolls to the end, holds, and starts again. Pause, an arrow key, or a jump stops it. URL: ?speed=40&amp;hold=6000&amp;paused=1.</p>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var P = piPipelines, KIND = { ready: "ok", basic: "info", preview: "warn" }, roll = null, jump = null, fams = [];
+      function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+      function render(m) {
+        var u = P.inUse(m), all = m.catalog.length;
+        fams = m.catalog.map(function (c) { return c.family; }).filter(function (f, i, a) { return a.indexOf(f) === i; });
+        document.getElementById("n-all").textContent = all;
+        document.getElementById("n-feat").textContent = u.used.length;
+        document.getElementById("n-left").textContent = u.rest.length;
+        document.getElementById("lead").textContent = "The catalog has " + all + " items in " + fams.length + " groups. " + u.used.length + " are in use by a pipeline. The other " + u.rest.length + " are listed by group.";
+        document.getElementById("featured").innerHTML = u.used.map(function (c) {
+          return '<article class="pi-card pi-feature"><header><span class="pi-call">' + esc(c.name) + '</span><span class="pi-link" data-state="up">IN USE</span></header>' +
+            '<dl class="pi-kvs"><dt>code</dt><dd>' + esc(c.code) + "</dd><dt>group</dt><dd>" + esc(c.family) + "</dd><dt>used by</dt><dd>" + esc(c.by.join(", ")) + "</dd></dl></article>";
+        }).join("");
+        document.getElementById("groups").innerHTML = fams.map(function (f) {
+          var list = u.rest.filter(function (c) { return c.family === f; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+          return '<section id="g-' + esc(f) + '"><h2 class="pi-roll-h">' + esc(f.toUpperCase()) + ' <span class="pi-sub">' + list.length + " items</span></h2><ul class=\"pi-rows\">" +
+            list.map(function (c) {
+              return '<li><span class="pi-name"><b>' + esc(c.name) + "</b> <code>" + esc(c.code) + '</code></span><span class="pi-badges"><span class="pi-badge" data-kind="' + (KIND[c.level] || "info") + '">' + esc(c.level) + "</span></span></li>";
+            }).join("") + "</ul></section>";
+        }).join("");
+        var items = [{ value: "", label: "Featured" }].concat(fams.map(function (f) { return { value: f, label: f[0].toUpperCase() + f.slice(1) }; }));
+        if (jump) { jump.set(items, ""); return; }
+        roll = piRoll({ button: document.getElementById("pause") });
+        jump = piDropdown(document.getElementById("jump"), { label: "JUMP TO", value: "", items: items,
+          onChange: function (f) {
+            roll.pause(true);
+            var to = f ? document.getElementById("g-" + f) : document.body;
+            var hud = document.querySelector(".pi-roll-hud").offsetHeight;
+            window.scrollTo(0, f ? to.getBoundingClientRect().top + window.scrollY - hud - 8 : 0);
+          } });
+      }
+      P.run({ chip: document.getElementById("feed"), frames: false, onModel: render });
+    });
+  </script>
+</body>
+</html>

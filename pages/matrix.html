@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>MATRIX DECK · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+  <script src="../js/rain.js" defer></script>
+  <script src="../js/md.js" defer></script>
+  <script src="../js/gone.js" defer></script>
+</head>
+<body class="pi-scan">
+  <div class="pi-wrap">
+    <header class="pi-hud">
+      <h1>MATRIX DECK</h1>
+      <p class="pi-link" data-state="up">LINK</p>
+      <p class="pi-meta">DECKS <b>4 · sample</b></p>
+      <p class="pi-meta">SWEEP <b>sample · 60 s</b></p>
+      <p class="pi-meta">REFRESH <b data-pi-rate>0.017 Hz</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <div class="pi-meter" style="--interval: 60s"><i aria-hidden="true"></i></div>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="pulse.html">Pulse</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="snake.html">Snake</a>
+      <a href="weather.html">Weather</a>
+      <a href="controls.html">Controls</a>
+      <a href="link.html">Link</a>
+      <a href="matrix.html" aria-current="page">Matrix</a>
+      <a href="starmap.html">Star map</a>
+      <a href="flow.html">Flow</a>
+      <a href="deck.html">Deck</a>
+      <a href="roll.html">Roll</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+
+    <section class="pi-panel">
+      <h2>DOCK A SYSTEM</h2>
+      <form class="pi-dock" onsubmit="return false">
+        <label>NAME <input class="pi-field" value="edge-d"></label>
+        <label>URL <input class="pi-field" value="https://edge-d.example/mcp"></label>
+        <label>KEY <input class="pi-field" type="password" value="sample"></label>
+        <label>TLS <select class="pi-field"><option>tolerate</option><option>trust this CA</option><option>strict</option></select></label>
+        <button type="submit" class="pi-btn pi-go">DOCK</button>
+      </form>
+    </section>
+
+    <main class="pi-decks" style="margin-top: 1rem">
+      <article class="pi-card" data-state="up" data-seed="https://kube-a.example/mcp">
+        <canvas class="pi-rain" aria-hidden="true"></canvas>
+        <header><span class="pi-call">KUBE-A</span><span class="pi-sub">LINK</span></header>
+        <dl class="pi-kvs">
+          <dt>URL</dt><dd>https://kube-a.example/mcp</dd>
+          <dt>TLS</dt><dd>trust this CA</dd>
+          <dt>TOOLS</dt><dd>12 of 12</dd>
+          <dt>AGE</dt><dd class="pi-fresh">4 s · fresh</dd>
+        </dl>
+        <div class="pi-matrix" role="list">
+          <button class="pi-cell" data-state="ok" role="listitem"><b>identity</b><i>OK · 22 ms</i><span>v3.1 · cert valid</span></button>
+          <button class="pi-cell" data-state="ok" data-used="ASKED" role="listitem"><b>health</b><i>OK · 41 ms</i><span>21 units · healthy</span></button>
+          <button class="pi-cell" data-state="ok" data-used="ASKED" role="listitem"><b>services</b><i>OK · 30 ms</i><span>4 services</span></button>
+          <button class="pi-cell" data-state="ok" role="listitem"><b>drift</b><i>OK · 18 ms</i><span>0 drifted</span></button>
+          <button class="pi-cell" data-state="ok" role="listitem"><b>workers</b><i>OK · 17 ms</i><span>5 workers</span></button>
+          <button class="pi-cell" data-state="ok" role="listitem"><b>resources</b><i>OK · 25 ms</i><span>36 states</span></button>
+          <button class="pi-cell" data-state="ok" role="listitem"><b>dependencies</b><i>OK · 19 ms</i><span>2 links</span></button>
+          <button class="pi-cell" data-state="ok" role="listitem"><b>logs</b><i>OK · 120 ms</i><span>5 lines</span></button>
+        </div>
+        <pre class="pi-raw" hidden></pre>
+        <div class="pi-answer" data-md="sample-answer"></div>
+        <div class="pi-row-actions"><button class="pi-btn">SWEEP</button><button class="pi-btn" data-kind="danger">UNDOCK</button></div>
+      </article>
+
+      <article class="pi-card" data-state="up" data-seed="https://docker-b.example/mcp">
+        <canvas class="pi-rain" aria-hidden="true"></canvas>
+        <header><span class="pi-call">DOCKER-B</span><span class="pi-sub">LINK</span></header>
+        <dl class="pi-kvs">
+          <dt>URL</dt><dd>https://docker-b.example/mcp</dd>
+          <dt>TLS</dt><dd>tolerate (not verified)</dd>
+          <dt>TOOLS</dt><dd>12 of 12</dd>
+          <dt>AGE</dt><dd class="pi-fresh">9 s · fresh</dd>
+        </dl>
+        <div class="pi-matrix" role="list">
+          <button class="pi-cell" data-state="ok" role="listitem"><b>identity</b><i>OK · 20 ms</i><span>v3.0 · cert valid</span></button>
+          <button class="pi-cell" data-state="off" role="listitem"><b>health</b><i>K8S ONLY</i><span>needs Kubernetes</span></button>
+          <button class="pi-cell" data-state="ok" role="listitem"><b>services</b><i>OK · 39 ms</i><span>0 services</span></button>
+          <button class="pi-cell" data-state="ok" role="listitem"><b>drift</b><i>OK · 15 ms</i><span>0 drifted</span></button>
+          <button class="pi-cell" data-state="ok" role="listitem"><b>workers</b><i>OK · 17 ms</i><span>5 workers</span></button>
+          <button class="pi-cell" data-state="off" role="listitem"><b>resources</b><i>NO DATA</i><span>nothing to probe</span></button>
+          <button class="pi-cell" data-state="off" role="listitem"><b>dependencies</b><i>NO DATA</i><span>nothing to probe</span></button>
+          <button class="pi-cell" data-state="off" role="listitem"><b>logs</b><i>K8S ONLY</i><span>needs Kubernetes</span></button>
+        </div>
+        <pre class="pi-raw" hidden></pre>
+        <div class="pi-row-actions"><button class="pi-btn">SWEEP</button><button class="pi-btn" data-kind="danger">UNDOCK</button></div>
+      </article>
+
+      <article class="pi-card" data-state="lost" data-seed="https://edge-c.example/mcp">
+        <canvas class="pi-rain" aria-hidden="true"></canvas>
+        <header><span class="pi-call">EDGE-C</span><span class="pi-sub pi-bad">LINK LOST</span></header>
+        <dl class="pi-kvs">
+          <dt>URL</dt><dd>https://edge-c.example/mcp</dd>
+          <dt>TLS</dt><dd>strict</dd>
+          <dt>TOOLS</dt><dd>3 of 12 · key scope</dd>
+          <dt>AGE</dt><dd>4 min · stale</dd>
+        </dl>
+        <div class="pi-matrix" role="list">
+          <button class="pi-cell" data-state="hot" role="listitem"><b>identity</b><i>ERROR · 10 s</i><span>no reply: service unreachable</span></button>
+          <button class="pi-cell" data-state="wait" role="listitem"><b>health</b><i>RATE LIMIT</i><span>slow down</span></button>
+          <button class="pi-cell" data-state="off" role="listitem"><b>services</b><i>NO SCOPE</i><span>outside key scope</span></button>
+          <button class="pi-cell" data-state="off" role="listitem"><b>drift</b><i>NO SCOPE</i><span>outside key scope</span></button>
+        </div>
+        <pre class="pi-raw" hidden></pre>
+        <div class="pi-row-actions"><button class="pi-btn">SWEEP</button><button class="pi-btn" data-kind="danger">UNDOCK</button></div>
+      </article>
+      <article class="pi-card" data-state="lost" data-gone data-seed="https://lab-e.example/mcp">
+        <canvas class="pi-rain" aria-hidden="true"></canvas>
+        <header><span class="pi-call">LAB-E</span><span class="pi-sub pi-bad">GONE · since 09:12</span></header>
+        <dl class="pi-kvs">
+          <dt>URL</dt><dd>https://lab-e.example/mcp</dd>
+          <dt>TLS</dt><dd>tolerate (not verified)</dd>
+          <dt>AGE</dt><dd>stale · no reply · retry every 5 min</dd>
+        </dl>
+        <div class="pi-matrix" role="list">
+          <button class="pi-cell" data-state="hot" role="listitem"><b>identity</b><i>ERROR</i><span>no reply</span></button>
+        </div>
+        <div class="pi-row-actions"><button class="pi-btn">SWEEP</button><button class="pi-btn" data-kind="danger">UNDOCK</button></div>
+      </article>
+    </main>
+    <section class="pi-panel" id="gone-demo" style="margin-top: 1.5rem">
+      <h2>GONE LOGIC · LIVE</h2>
+      <p class="pi-meta">CLOCK <b id="gd-clock">T+0 min</b> · 1 s = 1 min · SWEEPS <b id="gd-tried">0</b> tried · <b id="gd-skipped">0</b> skipped · LIMITS <b>slow retry after 5 min · gone after 30 min</b></p>
+      <div class="pi-row-actions" style="justify-content: flex-start">
+        <button type="button" class="pi-btn" id="gd-drop" data-kind="danger">DROP LINK</button>
+        <button type="button" class="pi-btn" id="gd-restore">RESTORE LINK</button>
+        <button type="button" class="pi-btn pi-go" id="gd-run">RUN SCENARIO</button>
+        <button type="button" class="pi-btn" id="gd-reset">RESET</button>
+      </div>
+      <div class="pi-decks" style="margin-top: 0.8rem">
+        <article class="pi-card" id="gd-card" data-state="up" data-seed="https://volatile-f.example/mcp">
+          <canvas class="pi-rain" aria-hidden="true"></canvas>
+          <header><span class="pi-call">VOLATILE-F</span><span class="pi-sub" id="gd-word">LINK</span></header>
+          <dl class="pi-kvs">
+            <dt>URL</dt><dd>https://volatile-f.example/mcp</dd>
+            <dt>TLS</dt><dd>tolerate (not verified)</dd>
+            <dt>AGE</dt><dd id="gd-age" class="pi-fresh">fresh</dd>
+          </dl>
+          <div class="pi-matrix" role="list" id="gd-matrix"></div>
+          <div class="pi-row-actions"><button class="pi-btn">SWEEP</button><button class="pi-btn" data-kind="danger">UNDOCK</button></div>
+        </article>
+        <div class="pi-alerts" id="gd-log" aria-live="polite"></div>
+      </div>
+    </section>
+    <p class="pi-note">Sample only. Every value on this page is invented. The live page is MCP Matrix Deck. The gone demo runs js/gone.js, the same logic the deck uses, on a fast clock.</p>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var box = document.querySelector('[data-md="sample-answer"]');
+      if (box && window.renderMarkdown) {
+        box.innerHTML = window.renderMarkdown("Here are the **services** and their state:\n\n| Service | State | Updated |\n|---|---|---|\n| `line-1-feed` | enabled | 2026-11-18T14:26Z |\n| `bridge-a` | enabled | 2026-11-18T14:08Z |\n\nUnits with restarts:\n\n- **node-1**: 1 restart (OOMKilled)\n- **gateway**: 0 restarts\n\n> Sample only. Invented values.");
+        var small = document.createElement("small");
+        small.append("sample · 9.4 s · tools: ");
+        [["services.list", ""], ["health.get", ""], ["logs.tail", "hot"]].forEach(function (t) {
+          var chip = document.createElement("button");
+          chip.type = "button"; chip.className = "pi-chip"; chip.textContent = t[0] + (t[1] ? " (err)" : "");
+          if (t[1]) chip.dataset.kind = t[1];
+          small.append(chip);
+        });
+        box.append(small);
+      }
+    });
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".pi-card[data-seed]").forEach(function (card) {
+        window.piRain && window.piRain(card.querySelector(".pi-rain"), card.dataset.seed);
+        var raw = card.querySelector(".pi-raw");
+        card.querySelectorAll(".pi-cell").forEach(function (cell) {
+          cell.setAttribute("aria-pressed", "false");
+          cell.addEventListener("click", function () {
+            var on = cell.getAttribute("aria-pressed") !== "true";
+            card.querySelectorAll(".pi-cell").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+            cell.setAttribute("aria-pressed", String(on));
+            raw.hidden = !on;
+            raw.textContent = on ? "sample · " + cell.querySelector("b").textContent + "\n" + cell.querySelector("span").textContent : "";
+          });
+        });
+      });
+    });
+  </script>
+  <script>
+    // Gone logic demo: one sweep per simulated minute (1 s), the same rules as the deck (js/gone.js).
+    document.addEventListener("DOMContentLoaded", function () {
+      var MIN = 60000, card = document.getElementById("gd-card"), $ = function (id) { return document.getElementById(id); };
+      var up = true, t = 0, tried = 0, skipped = 0, plan = null, slowNoted = false, goneNoted = false;
+      var tools = ["identity", "health", "services", "drift"];
+      function cells(ok) {
+        var m = $("gd-matrix"); m.replaceChildren();
+        tools.forEach(function (n) {
+          var b = document.createElement("button");
+          b.className = "pi-cell"; b.dataset.state = ok ? "ok" : "hot"; b.innerHTML = "<b></b><i></i><span></span>";
+          b.querySelector("b").textContent = n;
+          b.querySelector("i").textContent = ok ? "OK · 30 ms" : "ERROR";
+          b.querySelector("span").textContent = ok ? "sample" : "no reply";
+          m.append(b);
+        });
+      }
+      function note(kind, text) {
+        var p = document.createElement("p");
+        p.className = "pi-alert"; p.dataset.kind = kind; p.textContent = "T+" + t + " min · " + text;
+        var log = $("gd-log"); log.prepend(p);
+        while (log.children.length > 10) log.lastChild.remove();
+      }
+      function render(r) {
+        var since = r && r.since !== null && r.since !== undefined ? "T+" + r.since / MIN + " min" : "";
+        $("gd-word").textContent = card.dataset.state === "up" ? "LINK" : (r.gone ? "GONE · since " : "LINK LOST · since ") + since;
+        $("gd-word").className = card.dataset.state === "up" ? "pi-sub" : "pi-sub pi-bad";
+        $("gd-age").textContent = card.dataset.state === "up" ? "fresh" : "stale · no reply" + (r.lostMs > 5 * MIN ? " · retry every 5 min" : "");
+        $("gd-age").className = card.dataset.state === "up" ? "pi-fresh" : "";
+        cells(card.dataset.state === "up");
+      }
+      function tick() {
+        if (plan) plan(t);
+        if (!piGone.due(card, t * MIN)) { skipped++; }
+        else {
+          tried++;
+          var r = piGone.result(card, up, t * MIN);
+          if (r.event === "lost") note("alarm", "LINK LOST · one alarm, no repeats");
+          if (!up && !r.gone && r.lostMs > 5 * MIN && !slowNoted) { slowNoted = true; note("info", "lost > 5 min · retry only every 5 min"); }
+          if (r.gone && !goneNoted) { goneNoted = true; note("info", "GONE · card folds to a dim row at the end"); }
+          if (r.event === "back") { slowNoted = goneNoted = false; note("ok", "back after " + r.lostMs / MIN + " min · card unfolds"); }
+          render(r);
+        }
+        $("gd-clock").textContent = "T+" + t + " min"; $("gd-tried").textContent = tried; $("gd-skipped").textContent = skipped;
+        t++;
+      }
+      function reset() {
+        up = true; t = 0; tried = skipped = 0; plan = null; slowNoted = goneNoted = false;
+        delete card.dataset.lostSince; delete card.dataset.lastTry; card.removeAttribute("data-gone"); card.dataset.state = "up";
+        $("gd-log").replaceChildren(); render({});
+      }
+      $("gd-drop").onclick = function () { up = false; note("warn", "system stops answering (you)"); };
+      $("gd-restore").onclick = function () { up = true; note("warn", "system answers again (you)"); };
+      $("gd-reset").onclick = reset;
+      $("gd-run").onclick = function () {
+        reset();
+        plan = function (now) {
+          if (now === 3) { up = false; note("warn", "system stops answering (scenario)"); }
+          if (now === 43) { up = true; note("warn", "system answers again (scenario)"); }
+          if (now === 50) { plan = null; note("info", "scenario done"); }
+        };
+      };
+      reset();
+      setInterval(tick, 1000);
+      if (/[?&]gone-demo=run\b/.test(location.search)) { $("gd-run").click(); $("gone-demo").scrollIntoView(); }
+    });
+  </script>
+</body>
+</html>

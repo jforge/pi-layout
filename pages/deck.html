@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>DECK · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+  <script src="../js/deck.js" defer></script>
+  <script src="../js/gone.js" defer></script>
+  <!-- A live source registers window.piPipelineSource here, before pipelines.js (see PIPELINES.md "Live source"). -->
+  <script src="../js/pipelines.js" defer></script>
+</head>
+<body class="pi-scan">
+  <div class="pi-wrap">
+    <header class="pi-hud">
+      <h1>TILE DECK</h1>
+      <p class="pi-link" data-state="up" id="feed" aria-live="polite">SAMPLE</p>
+      <p class="pi-meta">LIVE <b id="nlive">0 / 0</b></p>
+      <p class="pi-meta">TOTAL <b id="total">0.0 ev/s</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="pulse.html">Pulse</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="snake.html">Snake</a>
+      <a href="weather.html">Weather</a>
+      <a href="controls.html">Controls</a>
+      <a href="link.html">Link</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="starmap.html">Star map</a>
+      <a href="flow.html">Flow</a>
+      <a href="deck.html" aria-current="page">Deck</a>
+      <a href="roll.html">Roll</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+    <div id="deck"></div>
+    <p class="pi-note">Tile deck: the overview of all pipelines. Sample data until a live source answers; the chip says which. 66 pipelines in 15 groups, one frame per second. Enter or a click on a tile opens its flow. Pick a size for all groups (Normal, Mini, Minimal) or per group (Auto, N, M, m). The size for all groups resets the group sizes. Groups 9 to 12 are idle: their source is not running. URL: ?size=normal|mini|minimal.</p>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var P = piPipelines, smp = P.sample(), size = new URLSearchParams(location.search).get("size"), deck = null, model = null;
+      function show(fr) {
+        var data = P.merge(model.pipelines, fr), total = 0, live = 0, all = 0;
+        Object.keys(data).forEach(function (id) { total += data[id].r; all++; if (data[id].st === "live") live++; });
+        deck.update(data);
+        document.getElementById("total").textContent = total.toFixed(1) + " ev/s";
+        document.getElementById("nlive").textContent = live + " / " + all;
+      }
+      P.run({ chip: document.getElementById("feed"), sample: smp,
+        onModel: function (m, mode) {
+          model = m;
+          if (deck && deck.destroy) deck.destroy();
+          deck = piTiles(document.getElementById("deck"), P.deckGroups(m), { store: "pi-tiles-sample.", unit: "ev/s" });
+          if (size) deck.setSize(size);
+          if (!mode.live) for (var k = 0; k < 40; k++) show(smp.tick(null));  // fill the sparklines once, so a screenshot shows history
+        },
+        onFrame: function (fr) { if (deck) show(fr); } });
+    });
+  </script>
+</body>
+</html>

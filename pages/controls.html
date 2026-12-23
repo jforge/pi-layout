@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>CONTROLS · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+</head>
+<body>
+  <div class="pi-wrap">
+    <header class="pi-hud">
+      <h1>CONTROLS</h1>
+      <p class="pi-link" data-state="up">LINK</p>
+      <p class="pi-meta">DEVICES <b>sample</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="pulse.html">Pulse</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="snake.html">Snake</a>
+      <a href="weather.html">Weather</a>
+      <a href="controls.html" aria-current="page">Controls</a>
+      <a href="link.html">Link</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="starmap.html">Star map</a>
+      <a href="flow.html">Flow</a>
+      <a href="deck.html">Deck</a>
+      <a href="roll.html">Roll</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+    <article class="pi-row">
+      <div><span class="pi-id">plug-sample-1</span> <span class="pi-fresh">on · fresh</span></div>
+      <div class="pi-sub pi-meta">role lamp 1 · last talk 1 s</div>
+    </article>
+    <div class="pi-pads">
+      <section class="pi-pad" data-state="up">
+        <h2>LAMP 1</h2>
+        <p><span class="pi-led"></span> on</p>
+        <p class="pi-meta">plug-sample-1</p>
+        <div class="pi-actions">
+          <button type="button" class="pi-btn" disabled>On</button>
+          <button type="button" class="pi-btn">Off</button>
+        </div>
+      </section>
+      <section class="pi-pad" data-state="wait">
+        <h2>LAMP 2</h2>
+        <p><span class="pi-led"></span> wait</p>
+        <p class="pi-meta">command in flight</p>
+        <div class="pi-actions">
+          <button type="button" class="pi-btn" disabled>On</button>
+          <button type="button" class="pi-btn" disabled>Off</button>
+        </div>
+      </section>
+      <section class="pi-pad" data-state="off">
+        <h2>SCREEN</h2>
+        <p><span class="pi-led"></span> off</p>
+        <p class="pi-meta">plug-sample-3</p>
+        <div class="pi-actions">
+          <button type="button" class="pi-btn">On</button>
+          <button type="button" class="pi-btn" disabled>Off</button>
+        </div>
+      </section>
+    </div>
+    <section class="pi-panel" style="margin-top: 1rem">
+      <h2>HARDWARE COLORS</h2>
+      <p class="pi-note">These match a Launchpad Mini. They do not follow night or day.</p>
+      <div class="pi-hw">
+        <span data-hw="red">red</span>
+        <span data-hw="orange">orange</span>
+        <span data-hw="yellow">yellow</span>
+        <span data-hw="green">green</span>
+        <span data-hw="light-blue">light blue</span>
+        <span data-hw="blue">blue</span>
+        <span data-hw="white">white</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

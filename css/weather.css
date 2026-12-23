@@ -1,0 +1,39 @@
+.wx { display: grid; gap: 0.8rem; }
+.wx-bar, .wx-tabs, .wx-days { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.wx-main {
+  display: grid;
+  gap: 0.8rem;
+}
+@media (min-width: 60rem) {
+  .wx-main { grid-template-columns: minmax(16rem, 22rem) 1fr; align-items: stretch; }
+}
+.wx-now { display: grid; gap: 0.35rem; align-content: start; }
+.wx-now .pi-figure { margin: 0; font-size: 2.4rem; letter-spacing: 0.04em; color: var(--fg); }
+.wx-rose { width: 9rem; height: 9rem; justify-self: start; }
+.wx-rose line, .wx-rose circle { stroke: var(--line); fill: none; }
+.wx-rose text { fill: var(--dim); font-size: 8px; text-anchor: middle; }
+.wx-rose polygon { fill: var(--cyan); }
+.wx-graph {
+  min-height: 16rem;
+  border: 1px solid var(--line);
+  background: var(--well);
+  display: block;
+  width: 100%;
+  height: 18rem;
+}
+.wx-hours { display: grid; grid-template-columns: repeat(8, minmax(4.5rem, 1fr)); gap: 0.4rem; overflow-x: auto; }
+.wx-hours article { margin: 0; padding: 0.45rem; border: 1px solid var(--line); background: var(--panel); }
+.wx-hours b, .wx-hours span { display: block; }
+.wx-hours b { color: var(--cyan); letter-spacing: 0.08em; }
+.wx-ticker {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.wx-ticker p { display: inline-block; padding-left: 100%; margin: 0.4rem 0; animation: wx-run 28s linear infinite; }
+@keyframes wx-run { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .wx-ticker p { animation: none; padding-left: 0; }
+}

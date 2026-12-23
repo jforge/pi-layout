@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>WEATHER · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+  <link rel="stylesheet" href="../css/weather.css">
+</head>
+<body class="pi-scan">
+  <div class="pi-wrap">
+    <header class="pi-hud">
+      <h1>PI WEATHER</h1>
+      <p class="pi-link" id="link" data-state="up">SAMPLE</p>
+      <p class="pi-meta">PLACE <b id="place">Sample bay</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="pulse.html">Pulse</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="snake.html">Snake</a>
+      <a href="weather.html" aria-current="page">Weather</a>
+      <a href="controls.html">Controls</a>
+      <a href="link.html">Link</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="starmap.html">Star map</a>
+      <a href="flow.html">Flow</a>
+      <a href="deck.html">Deck</a>
+      <a href="roll.html">Roll</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+
+    <section class="wx">
+      <div class="wx-bar">
+        <div class="wx-days" role="group" aria-label="Day">
+          <button type="button" class="pi-btn" id="prev" aria-label="Previous day">PREV</button>
+          <b id="day">—</b>
+          <button type="button" class="pi-btn" id="next" aria-label="Next day">NEXT</button>
+        </div>
+        <div class="wx-tabs" role="group" aria-label="Source">
+          <button type="button" class="pi-btn" data-source="sample" aria-pressed="true">SAMPLE</button>
+          <button type="button" class="pi-btn" data-source="station">STATION</button>
+          <button type="button" class="pi-btn" data-source="open">OPEN-METEO</button>
+          <button type="button" class="pi-btn" data-source="accu">ACCUWEATHER</button>
+        </div>
+      </div>
+
+      <div class="wx-main">
+        <article class="pi-card wx-now">
+          <header>
+            <span class="pi-call">NOW</span>
+            <span class="pi-sub" id="sky">CLEAR</span>
+          </header>
+          <p class="pi-figure" id="temp">—</p>
+          <dl class="pi-kvs">
+            <dt>HUM</dt><dd id="hum">—</dd>
+            <dt>WIND</dt><dd id="wind">—</dd>
+            <dt>PRESS</dt><dd id="press">—</dd>
+          </dl>
+          <svg class="wx-rose" id="rose" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="36"></circle>
+            <circle cx="50" cy="50" r="18"></circle>
+            <text x="50" y="12">N</text>
+            <text x="92" y="53">E</text>
+            <text x="50" y="96">S</text>
+            <text x="8" y="53">W</text>
+            <polygon id="arrow" points="50,22 56,58 50,50 44,58"></polygon>
+          </svg>
+        </article>
+        <section>
+          <div class="wx-tabs" role="group" aria-label="Graph">
+            <button type="button" class="pi-btn" data-graph="temp" aria-pressed="true">TEMP</button>
+            <button type="button" class="pi-btn" data-graph="humidity" aria-pressed="false">HUM</button>
+            <button type="button" class="pi-btn" data-graph="wind" aria-pressed="false">WIND</button>
+            <button type="button" class="pi-btn" data-graph="pressure" aria-pressed="false">PRESS</button>
+          </div>
+          <canvas class="wx-graph" id="graph" aria-label="Weather graph for the selected day"></canvas>
+        </section>
+      </div>
+
+      <div class="wx-hours" id="hours" aria-label="Hours"></div>
+      <div class="wx-ticker" aria-hidden="true"><p id="ticker">SAMPLE  /  PI WEATHER  /  NIGHT DECK  /  SOURCE SWITCH  /  TEMP  HUM  WIND  PRESS</p></div>
+      <p class="pi-note" id="note">Sample trace. Station uses ?station=URL. Open-Meteo uses ?lat= and ?lon=. AccuWeather uses ?accuKey= and ?accuLocation=.</p>
+    </section>
+  </div>
+  <script src="../js/weather.js"></script>
+</body>
+</html>

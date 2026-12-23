@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>PI LAYOUT</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/pi.css">
+</head>
+<body>
+  <div class="pi-wrap">
+    <header class="pi-hud">
+      <h1>PI LAYOUT</h1>
+      <p class="pi-link" data-state="up">LINK</p>
+      <p class="pi-meta">MODE <b id="mode">system</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="pages/watch.html">Watch</a>
+      <a href="pages/pulse.html">Pulse</a>
+      <a href="pages/tiles.html">Tiles</a>
+      <a href="pages/snake.html">Snake</a>
+      <a href="pages/weather.html">Weather</a>
+      <a href="pages/controls.html">Controls</a>
+      <a href="pages/link.html">Link</a>
+      <a href="pages/matrix.html">Matrix</a>
+      <a href="pages/starmap.html">Star map</a>
+      <a href="pages/flow.html">Flow</a>
+      <a href="pages/deck.html">Deck</a>
+      <a href="pages/roll.html">Roll</a>
+      <a href="pages/compare.html">Compare</a>
+    </nav>
+    <p class="pi-lead">Night deck is the shared science-fiction look and the default. Day bay is the same instrument in daylight. System follows the computer when that choice is saved.</p>
+    <ul class="pi-swatches">
+      <li style="--swatch: var(--bg)">bg</li>
+      <li style="--swatch: var(--fg)">fg</li>
+      <li style="--swatch: var(--dim)">dim</li>
+      <li style="--swatch: var(--line)">line</li>
+      <li style="--swatch: var(--cyan)">cyan</li>
+      <li style="--swatch: var(--ok)">ok</li>
+      <li style="--swatch: var(--warn)">warn</li>
+      <li style="--swatch: var(--hot)">hot</li>
+      <li style="--swatch: var(--well)">well</li>
+      <li style="--swatch: var(--panel)">panel</li>
+    </ul>
+    <p class="pi-note">Sample only. Colors and rules are in DESIGN.md. The three source pages are compared in DIFF.md.</p>
+  </div>
+  <script>
+    var mode = document.getElementById("mode");
+    var names = { system: "system", dark: "night", light: "day" };
+    function show() {
+      mode.textContent = names[document.documentElement.dataset.theme] || "system";
+    }
+    show();
+    document.addEventListener("click", function () { setTimeout(show, 0); });
+  </script>
+</body>
+</html>

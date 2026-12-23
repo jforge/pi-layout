@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>FLOW · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+  <script src="../js/flow.js" defer></script>
+  <script src="../js/dropdown.js" defer></script>
+  <script src="../js/gone.js" defer></script>
+  <!-- A live source registers window.piPipelineSource here, before pipelines.js (see PIPELINES.md "Live source"). -->
+  <script src="../js/pipelines.js" defer></script>
+</head>
+<body class="pi-scan">
+  <div class="pi-wrap">
+    <header class="pi-hud">
+      <h1>FLOW</h1>
+      <p class="pi-link" data-state="up" id="feed" aria-live="polite">SAMPLE</p>
+      <p class="pi-meta">RATE <b id="total">0.0 ev/s</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="pulse.html">Pulse</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="snake.html">Snake</a>
+      <a href="weather.html">Weather</a>
+      <a href="controls.html">Controls</a>
+      <a href="link.html">Link</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="starmap.html">Star map</a>
+      <a href="flow.html" aria-current="page">Flow</a>
+      <a href="deck.html">Deck</a>
+      <a href="roll.html">Roll</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+
+    <div class="pi-drops">
+      <div class="pi-drop" id="group"></div>
+      <div class="pi-drop" id="item"></div>
+      <a class="pi-btn" id="back" href="deck.html" hidden>◀ Back to deck</a>
+    </div>
+
+    <section class="pi-flow" id="stage" aria-label="Flow: sources, hubs, sinks">
+      <p class="pi-flow-cap" id="cap"></p>
+    </section>
+
+    <div class="pi-cols">
+      <section class="pi-panel" aria-labelledby="h-edges">
+        <h2 id="h-edges">EDGES <span class="pi-sub">rate over 10 s · p50 of the last 50 latencies</span></h2>
+        <table class="pi-data"><thead><tr><th>Edge</th><th>Rate</th><th>p50</th><th>Last</th></tr></thead><tbody id="edges"></tbody></table>
+      </section>
+      <section class="pi-panel" aria-labelledby="h-log">
+        <h2 id="h-log">EVENTS <span class="pi-sub">newest first</span></h2>
+        <ol class="pi-log" id="log"></ol>
+      </section>
+    </div>
+    <p class="pi-note">Flow page: the detail view of one pipeline. Sample data until a live source answers; the chip says which. Pick a group, then a pipeline. URL: ?pipeline=&lt;id&gt; (the deck opens it so), ?flow=&lt;id&gt; still works. On a TV: arrows move, OK opens and picks, Back closes the list. The "Burst" pipeline sends about 80 events per second; the stage draws at most 30.</p>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var P = piPipelines, q = new URLSearchParams(location.search), wanted = q.get("pipeline") || q.get("flow");
+      var stage = document.getElementById("stage"), run = null, cur = null, model = null, group = null, item = null, timers = [];
+      if (q.has("pipeline")) document.getElementById("back").hidden = false;
+      function byId(id) { return model.pipelines.filter(function (p) { return p.id === id; })[0]; }
+      function inGroup(g) { return model.pipelines.filter(function (p) { return p.group === g; }).map(function (p) { return { value: p.id, label: p.title }; }); }
+      function start(p) {
+        if (run) run.stop();
+        timers.forEach(clearTimeout); timers = [];
+        cur = p;
+        run = piFlow(stage, P.topoOf(p), { edges: document.getElementById("edges"), log: document.getElementById("log"),
+          cap: document.getElementById("cap"), total: document.getElementById("total") });
+      }
+      P.run({ chip: document.getElementById("feed"), focus: function () { return cur && cur.id; },
+        onModel: function (m) {
+          model = m;
+          var p = (cur && byId(cur.id)) || byId(wanted) || m.pipelines[0];
+          var gs = m.groups.filter(function (g) { return inGroup(g.id).length; }).map(function (g) { return { value: g.id, label: g.label || g.id }; });
+          if (!item) {
+            item = piDropdown(document.getElementById("item"), { label: "PIPELINE", items: inGroup(p.group), value: p.id, onChange: function (id) { start(byId(id)); } });
+            group = piDropdown(document.getElementById("group"), { label: "GROUP", items: gs, value: p.group,
+              onChange: function (g) { var list = inGroup(g); item.set(list, list[0].value); start(byId(list[0].value)); } });
+          } else { group.set(gs, p.group); item.set(inGroup(p.group), p.id); }
+          start(p);
+        },
+        // a frame holds the events of one interval: spread them over it, so particles do not come in bursts
+        onFrame: function (fr, mode, ms) {
+          var d = cur && fr[cur.id], r = run;
+          if (!d) return;
+          Object.keys(d.nodes || {}).forEach(function (id) { r.state(id, d.nodes[id].st, d.nodes[id].text); });
+          var ev = d.events || [], gap = ms / Math.max(1, ev.length);
+          ev.forEach(function (e, i) { timers.push(setTimeout(function () { if (r === run) r.event(e.edge, e); }, i * gap)); });
+          if (timers.length > 2000) timers = timers.slice(-1000);
+        } });
+    });
+  </script>
+</body>
+</html>

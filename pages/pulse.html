@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>PULSE · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+  <link rel="stylesheet" href="../css/spine.css">
+</head>
+<body class="pi-scan">
+  <div class="pi-wrap spine">
+    <header class="pi-hud">
+      <h1>PULSE</h1>
+      <p class="pi-link" id="link" data-state="up">SAMPLE</p>
+      <p class="pi-meta">HOST <b id="host">sample</b></p>
+      <p class="pi-meta">AGE <b id="age">—</b></p>
+      <p class="pi-meta">REFRESH <b id="rate" data-pi-rate>1 Hz</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <div class="pi-meter" id="meter" data-refresh-max="1" style="--interval: 1s"><i aria-hidden="true"></i></div>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="pulse.html" aria-current="page">Pulse</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="snake.html">Snake</a>
+      <a href="weather.html">Weather</a>
+      <a href="controls.html">Controls</a>
+      <a href="link.html">Link</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="starmap.html">Star map</a>
+      <a href="flow.html">Flow</a>
+      <a href="deck.html">Deck</a>
+      <a href="roll.html">Roll</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+
+    <main class="spine-stage">
+      <section class="spine-rib" aria-labelledby="cores-title">
+        <h2 id="cores-title">CORES</h2>
+        <div class="spine-bones" id="cores"></div>
+      </section>
+
+      <section class="spine-hull" aria-labelledby="hull-title">
+        <div class="spine-hull-head">
+          <h2 id="hull-title">HULL</h2>
+          <p id="cursor" class="spine-readout">—</p>
+        </div>
+        <canvas id="hull" tabindex="0" aria-label="CPU rises above the cord. Memory rises below the cord."></canvas>
+        <p class="spine-key">
+          <span data-series="cpu">CPU above</span>
+          <span data-series="mem">MEMORY below</span>
+          <span>WARN 60 / 75</span>
+          <span>ALARM 85 / 90</span>
+        </p>
+      </section>
+
+      <section class="spine-rib" aria-labelledby="pages-title">
+        <h2 id="pages-title">PAGES</h2>
+        <div class="spine-stack" id="pages"></div>
+      </section>
+    </main>
+
+    <section class="pi-grid spine-reads" aria-label="Readouts">
+      <article class="pi-card" id="card-cpu">
+        <header>
+          <span class="pi-call">CPU</span>
+          <span class="pi-sub" id="cpu-band">—</span>
+        </header>
+        <p class="spine-figure" id="cpu-now">—</p>
+        <dl class="pi-kvs">
+          <dt>LOAD</dt><dd id="load">—</dd>
+          <dt>CORES</dt><dd id="ncpu">—</dd>
+        </dl>
+      </article>
+      <article class="pi-card" id="card-mem">
+        <header>
+          <span class="pi-call">MEMORY</span>
+          <span class="pi-sub" id="mem-band">—</span>
+        </header>
+        <p class="spine-figure" id="mem-now">—</p>
+        <dl class="pi-kvs">
+          <dt>USED</dt><dd id="mem-used">—</dd>
+          <dt>TOTAL</dt><dd id="mem-total">—</dd>
+        </dl>
+      </article>
+      <article class="pi-card" id="card-swap">
+        <header>
+          <span class="pi-call">SWAP</span>
+          <span class="pi-sub" id="swap-band">—</span>
+        </header>
+        <p class="spine-figure" id="swap-now">—</p>
+        <dl class="pi-kvs">
+          <dt>USED</dt><dd id="swap-used">—</dd>
+          <dt>FREE</dt><dd id="swap-free">—</dd>
+        </dl>
+      </article>
+      <article class="pi-card" id="card-host">
+        <header>
+          <span class="pi-call">HOST</span>
+          <span class="pi-sub" id="fresh">—</span>
+        </header>
+        <p class="spine-figure" id="uptime">—</p>
+        <dl class="pi-kvs">
+          <dt>MODEL</dt><dd id="model">—</dd>
+          <dt>PROCS</dt><dd id="procs">—</dd>
+        </dl>
+      </article>
+    </section>
+
+    <p class="pi-note">Sample trace in the layout demo. CPU sits above the cord. Memory sits below it. The live feed is Pulse Deck. The bar rests unless ?meter=drain. ?refreshRate= is hertz. The default here is 1. Values above 1 stay at 1.</p>
+  </div>
+  <script src="../js/pulse-demo.js"></script>
+</body>
+</html>

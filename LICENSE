@@ -1,0 +1,76 @@
+PI LAYOUT - LICENSE NOTICE
+
+Copyright (c) 2026 Klaus Pittig
+
+This repository has three parts. Each part has its own license.
+
+  Part                                              License
+  ------------------------------------------------  -------------------
+  1. Code: css/, js/, pages/, index.html, scripts/  MIT
+  2. Design: the guides (*.md), images/, and the     CC BY-SA 4.0
+     visual design and page layouts they describe
+  3. Brand: brand-assets/                            All Rights Reserved
+
+Where a file is both code and design (for example css/pi.css or a sample
+page), you may use the file under the MIT License (part 1). Part 2 covers
+the guides and the images, and the design when it is taken over without
+this code, for example redrawn in another tool or published as a design
+system or template set.
+
+--------------------------------------------------------------------------------
+
+1. CODE (MIT License)
+
+The files in css/, js/, pages/, scripts/ and index.html are licensed under
+the MIT License below. In this repository, "associated documentation files"
+means the comments inside those files. The guides and images are part 2.
+
+Copyright (c) 2026 Klaus Pittig
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+2. DESIGN (CC BY-SA 4.0)
+
+The guides (*.md), the images in images/, and the visual design and page
+layouts they describe are licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+You may share and adapt them for any purpose, also commercially, under
+these terms:
+
+- Attribution: give appropriate credit, link to the license, and say if you
+  made changes. Suggested credit:
+  "Design based on PI LAYOUT by Klaus Pittig,
+   https://github.com/jforge/pi-layout, CC BY-SA 4.0."
+- ShareAlike: if you remix, transform, or build upon this material, you
+  must distribute your contributions under CC BY-SA 4.0.
+
+--------------------------------------------------------------------------------
+
+3. BRAND (All Rights Reserved)
+
+Copyright (c) 2026 Klaus Pittig. All Rights Reserved.
+
+The files in brand-assets/, and any personal logo, wordmark, or emblem of
+the author, are not licensed under part 1 or part 2. No right is granted to
+use, copy, modify, or distribute them, for commercial or non-commercial
+purposes, without prior written permission from Klaus Pittig.

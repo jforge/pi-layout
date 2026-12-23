@@ -1,0 +1,43 @@
+html, body { height: 100%; margin: 0; background: var(--bg); }
+body { overflow: hidden; }
+#field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#boxes {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
+  pointer-events: none;
+}
+.tile-box {
+  width: min(32rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--cyan);
+  box-shadow: var(--title-glow);
+  color: var(--fg);
+}
+.tile-box b { display: block; letter-spacing: 0.16em; color: var(--cyan); font-weight: 650; }
+.tile-box p { margin: 0.35rem 0 0; }
+.tiles-home {
+  position: fixed;
+  z-index: 3;
+  left: 1rem;
+  bottom: 0.8rem;
+  color: var(--dim);
+  letter-spacing: 0.14em;
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile-box { box-shadow: none; }
+}

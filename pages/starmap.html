@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>STAR MAP · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+  <link rel="stylesheet" href="../css/starmap.css">
+</head>
+<body class="pi-scan">
+  <div class="pi-wrap sm-wrap">
+    <header class="pi-hud">
+      <h1>STAR MAP</h1>
+      <p class="pi-link" data-state="up" id="feed" aria-live="polite">SAMPLE</p>
+      <p class="pi-meta">BROKER <b id="broker-meta">MQTT cluster · sample</b></p>
+      <p class="pi-meta">CLUSTERS <b id="c-count">3 · sample</b></p>
+      <p class="pi-meta">REFRESH <b data-pi-rate>0.5 Hz</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <div class="pi-meter" data-refresh-max="2" style="--interval: 2s"><i aria-hidden="true"></i></div>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="pulse.html">Pulse</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="snake.html">Snake</a>
+      <a href="weather.html">Weather</a>
+      <a href="controls.html">Controls</a>
+      <a href="link.html">Link</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="starmap.html" aria-current="page">Star map</a>
+      <a href="flow.html">Flow</a>
+      <a href="deck.html">Deck</a>
+      <a href="roll.html">Roll</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+
+    <nav aria-label="Clusters"><ul class="sm-switcher" id="switcher"></ul></nav>
+    <div class="sm-scenes" id="scenes" role="group" aria-label="Sample scene">
+      <span class="pi-sub">SCENE</span>
+      <button type="button" class="pi-btn" data-scene="steady">steady</button>
+      <button type="button" class="pi-btn" data-scene="node-down">node down</button>
+      <button type="button" class="pi-btn" data-scene="netsplit">netsplit</button>
+      <button type="button" class="pi-btn" data-scene="rejoin">rejoin</button>
+      <button type="button" class="pi-btn" data-scene="churn">churn</button>
+      <button type="button" class="pi-btn" data-scene="leave">leave</button>
+    </div>
+    <div class="pi-alerts sm-banners" id="banners" aria-live="polite"></div>
+
+    <main class="sm-main">
+      <div class="sm-left">
+        <section class="sm-stage" aria-label="Star map">
+          <canvas id="map" role="img" aria-label="Star map"></canvas>
+          <div class="sm-hotspots" id="hotspots"></div>
+        </section>
+        <section class="pi-panel sm-ticker-panel" aria-labelledby="h-ticker">
+          <h2 id="h-ticker">EVENTS <span class="pi-sub" id="ticker-note">changes between two polls, newest first · sample</span></h2>
+          <ol class="sm-ticker" id="ticker" aria-live="polite"></ol>
+        </section>
+      </div>
+
+      <aside class="pi-grid sm-side">
+        <article class="pi-card">
+          <header><span class="pi-call" id="c-name">-</span><span class="pi-sub" id="c-health">-</span></header>
+          <dl class="pi-kvs" id="c-facts"></dl>
+        </article>
+        <section class="pi-panel" aria-labelledby="h-detail">
+          <h2 id="h-detail">DETAIL</h2>
+          <div class="sm-detail" id="detail"></div>
+        </section>
+        <section class="pi-panel" aria-labelledby="h-legend">
+          <h2 id="h-legend">LEGEND</h2>
+          <div class="sm-legend" id="legend"></div>
+        </section>
+      </aside>
+    </main>
+
+    <p class="pi-note">Sample: a seeded simulation of MQTT broker clusters, no broker. Same ?seed= gives the same picture. ?cluster=single, c3 or c5. ?scene=node-down, netsplit, rejoin, churn or leave. ?tick=N holds poll N. ?refreshRate= is hertz; the default is 0.5, the ceiling 2. A live source can replace the sample. The model, the live source and what it must provide are in STARMAP.md.</p>
+  </div>
+  <script src="../js/gone.js"></script>
+  <!-- A live source registers window.piStarmapSource here, before starmap.js (see STARMAP.md "Live source"). -->
+  <script src="../js/starmap.js"></script>
+</body>
+</html>

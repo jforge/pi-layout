@@ -1,0 +1,80 @@
+/* Star map: MQTT broker cluster role model. Colors come from pi.css tokens. QoS colors are hardware pigments at night
+   and darker inks by day, so they stay readable on both grounds. Shape always repeats the QoS. */
+:root, [data-resolved="dark"] { --sm-q0: var(--hw-light-blue); --sm-q1: var(--hw-green); --sm-q2: var(--hw-orange); }
+[data-resolved="light"] { --sm-q0: #0b5f99; --sm-q1: #0b6b3e; --sm-q2: #a04400; }
+
+.sm-wrap { max-width: 104rem; }
+
+/* Cluster switcher: name, node count chip, health word, short host hint. The endpoint is only in the sidebar. */
+.sm-switcher { list-style: none; margin: 0 0 0.6rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
+.sm-switcher li { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.4rem; }
+.sm-env { align-self: center; color: var(--dim); font-size: 0.7rem; letter-spacing: 0.16em; writing-mode: horizontal-tb; }
+.sm-cluster {
+  font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); cursor: pointer;
+  display: grid; grid-template-columns: auto auto; gap: 0.1rem 0.6rem; align-items: baseline; text-align: left;
+  padding: 0.4rem 0.7rem; min-width: 12rem; min-height: 2.75rem;
+}
+.sm-cluster b { font-family: var(--font-display); letter-spacing: 0.1em; color: var(--cyan); }
+.sm-cluster .sm-count { margin: 0; justify-self: end; cursor: inherit; }
+.sm-cluster i { font-style: normal; letter-spacing: 0.14em; font-size: 0.8rem; }
+.sm-cluster small { color: var(--dim); font-size: 0.72rem; justify-self: end; }
+.sm-cluster[aria-pressed="true"] { border-color: var(--cyan); box-shadow: inset 0 -3px 0 var(--cyan); }
+.sm-cluster[data-health="READY"] i, .sm-health-ready { color: var(--ok); }
+.sm-cluster[data-health="DEGRADED"] i, .sm-health-degraded { color: var(--warn); }
+.sm-cluster[data-health="SPLIT"] i, .sm-health-split,
+.sm-cluster[data-health="DOWN"] i, .sm-health-down { color: var(--hot); }
+.sm-cluster[data-health="SPLIT"], .sm-cluster[data-health="DOWN"] { border-color: var(--hot); }
+.sm-cluster[data-health="NONE"] i { color: var(--dim); }   /* live only: no API, no answer, wait */
+.sm-cluster:disabled { opacity: 0.6; cursor: default; }
+
+.sm-scenes { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-bottom: 0.6rem; }
+.sm-scenes[hidden] { display: none; }
+.sm-scenes .pi-btn { padding: 0.25rem 0.55rem; font-size: 0.8rem; }
+.sm-banners { margin-bottom: 0.6rem; }
+
+.sm-main { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 56rem) { .sm-main { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; } }
+@media (min-width: 90rem) { .sm-main { grid-template-columns: minmax(0, 1fr) 25rem; } }
+.sm-stage {
+  position: relative; height: clamp(22rem, 72vh, 52rem);
+  border: 1px solid var(--line); box-shadow: var(--card-glow); overflow: hidden;
+  background: radial-gradient(ellipse at 50% 50%, var(--scope) 0%, transparent 70%);
+}
+.sm-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+.sm-hotspots { position: absolute; inset: 0; pointer-events: none; }
+.sm-hot { position: absolute; pointer-events: none; padding: 0; background: transparent; border: 0; border-radius: 50%; }
+.sm-hot:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.sm-detail { margin-top: 0.5rem; font-size: 0.85rem; }
+.sm-detail .pi-sub { margin-top: 0.6rem; letter-spacing: 0.1em; }
+.sm-peers { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.sm-clients { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.3rem; }
+.sm-client { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--fg); border-color: var(--line); }
+.sm-client svg { width: 12px; height: 12px; }
+.sm-client[data-state="offline"] { border-style: dashed; color: var(--dim); }
+.sm-client[data-state="unknown"] { border-color: var(--warn); color: var(--warn); }
+.sm-detail .pi-btn { margin-top: 0.6rem; }
+
+.sm-legend { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.6rem; margin-top: 0.5rem; font-size: 0.8rem; align-items: center; }
+.sm-legend h3 { grid-column: 1 / -1; margin: 0.5rem 0 0; font-size: 0.7rem; letter-spacing: 0.16em; color: var(--dim); font-weight: 500; }
+.sm-legend svg { width: 26px; height: 18px; overflow: visible; }
+
+.sm-ticker-panel { margin-top: 1rem; }
+.sm-ticker { list-style: none; margin: 0.5rem 0 0; padding: 0; font-size: 0.82rem; columns: 2 28rem; column-gap: 1.5rem; }
+.sm-ticker li { padding: 0.12rem 0; break-inside: avoid; display: grid; grid-template-columns: auto 6.5rem 1fr; gap: 0.5rem; }
+.sm-ticker time { color: var(--dim); }
+.sm-ticker b { font-weight: 500; letter-spacing: 0.08em; color: var(--cyan); }
+.sm-ticker [data-kind="connect"] b, .sm-ticker [data-kind="reconnect"] b, .sm-ticker [data-kind="healed"] b { color: var(--ok); }
+.sm-ticker [data-kind="offline"] b, .sm-ticker [data-kind="leave"] b { color: var(--warn); }
+.sm-ticker [data-kind="node-down"] b, .sm-ticker [data-kind="link"] b, .sm-ticker [data-kind="split"] b { color: var(--hot); }
+.sm-ticker [data-kind="gone"] b, .sm-ticker [data-kind="expired"] b, .sm-ticker [data-kind="node-left"] b { color: var(--dim); }
+
+/* TV WebView (about 960 x 540 CSS px): the map keeps most of the height, the sidebar scrolls under focus. */
+@media (max-height: 600px) {
+  .sm-stage { height: 26rem; }
+  .sm-scenes .pi-btn { padding: 0.2rem 0.45rem; }
+}
+.sm-scenes .pi-btn[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
+.sm-side { min-width: 0; }
+.sm-side .pi-kvs dt { white-space: nowrap; }
+.sm-side .pi-kvs dd { min-width: 0; overflow-wrap: anywhere; }

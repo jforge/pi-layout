@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>SNAKE · PI LAYOUT</title>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/pi.css">
+  <link rel="stylesheet" href="../css/snake.css">
+</head>
+<body class="pi-scan">
+  <div class="pi-wrap">
+    <header class="pi-hud">
+      <h1>SNAKE</h1>
+      <p class="pi-link" data-state="up">LINK</p>
+      <p class="pi-meta">SCORE <b id="score">0</b></p>
+      <p class="pi-meta">STATE <b id="state">RUN</b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+    <nav class="pi-nav" aria-label="Samples">
+      <a href="../index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="pulse.html">Pulse</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="snake.html" aria-current="page">Snake</a>
+      <a href="weather.html">Weather</a>
+      <a href="controls.html">Controls</a>
+      <a href="link.html">Link</a>
+      <a href="matrix.html">Matrix</a>
+      <a href="starmap.html">Star map</a>
+      <a href="flow.html">Flow</a>
+      <a href="deck.html">Deck</a>
+      <a href="roll.html">Roll</a>
+      <a href="compare.html">Compare</a>
+    </nav>
+    <main class="snake-stage">
+      <canvas id="board" tabindex="0" aria-label="Snake board. Arrow keys steer."></canvas>
+      <div class="snake-pad" aria-label="Steer">
+        <span class="gap"></span>
+        <button type="button" class="pi-btn" data-dir="up">N</button>
+        <span class="gap"></span>
+        <button type="button" class="pi-btn" data-dir="left">W</button>
+        <button type="button" class="pi-btn" id="again">AGAIN</button>
+        <button type="button" class="pi-btn" data-dir="right">E</button>
+        <span class="gap"></span>
+        <button type="button" class="pi-btn" data-dir="down">S</button>
+      </div>
+      <p class="pi-note">Arrow keys or the pad. Space pauses. The run ends at a wall or at the tail. AGAIN starts a new run.</p>
+    </main>
+  </div>
+  <script src="../js/snake.js"></script>
+</body>
+</html>
